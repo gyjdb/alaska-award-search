@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Atmos 搜索台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23185fa5'/%3E%3Cpath d='M25.5 7.5 14 19m11.5-11.5L18 25.5l-4-6.5-6.5-4z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
     * { box-sizing: border-box; }
 
@@ -114,6 +115,7 @@
     .pill:hover { background: var(--surface-soft); }
     .pill[aria-pressed="true"] { background: var(--text-accent); border-color: var(--text-accent); color: var(--on-accent); }
     .pill[aria-disabled="true"], .pill:disabled { opacity: .45; pointer-events: none; }
+    .pill[hidden] { display: none; }
 
     .pill.link-ish { border-color: transparent; background: transparent; color: var(--text-link); padding: 4px 8px; }
     .pill.link-ish:hover { background: var(--surface-soft); }
@@ -309,6 +311,8 @@
     .tracker-status.candidate { color: var(--text-secondary); background: var(--surface-soft); }
     .tracker-status.booked { color: var(--text-accent); background: var(--accent-wash); }
     .tracker-status.flown { color: var(--text-success); background: var(--success-wash); }
+    .tracker-best-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--success-wash); color: var(--text-success); font-size: 11px; font-weight: 500; white-space: nowrap; }
+    .tracker-best-cost { color: var(--text-success); font-weight: 500; }
     select.inline-status {
       font-size: 11px; padding: 2px 22px 2px 8px; border-radius: 999px; border: 0.5px solid var(--border-strong);
       line-height: 1.4; height: auto;
@@ -514,11 +518,15 @@
         <div class="controls-row">
           <div class="control-group">
             <label for="date1">出发日期</label>
+            <button class="pill month-step" data-date-step="date1,-1" type="button" aria-label="前移出发日期">‹</button>
             <input type="date" id="date1">
+            <button class="pill month-step" data-date-step="date1,1" type="button" aria-label="后移出发日期">›</button>
           </div>
           <div class="control-group" id="group-date2" hidden>
             <label for="date2">第二程日期</label>
+            <button class="pill month-step" data-date-step="date2,-1" type="button" aria-label="前移第二程日期">‹</button>
             <input type="date" id="date2">
+            <button class="pill month-step" data-date-step="date2,1" type="button" aria-label="后移第二程日期">›</button>
           </div>
           <div class="control-group">
             <label for="pax">人数</label>
@@ -537,7 +545,8 @@
           <span class="grow">每个链接都固定现金票、单程、Main Cabin。</span>
           <span class="count" id="cashSeenCount"></span>
           <button class="pill" data-open-next type="button">打开下一条未看</button>
-          <button class="pill link-ish" data-clear-seen type="button">清除标记</button>
+          <button class="pill link-ish" data-clear-seen type="button">清除本页标记</button>
+          <button class="pill link-ish" data-undo-seen type="button" hidden>撤销清除</button>
         </div>
       </div>
 
@@ -606,13 +615,16 @@
       <section class="tab-panel" id="panel-matrix" role="tabpanel" aria-labelledby="tab-matrix" tabindex="0" hidden>
         <div class="section-bar">
           <div>
-            <p class="section-heading">东部 / 中部 → 西部比价矩阵</p>
+            <p class="section-heading" id="matrixHeading">东部 / 中部 → 西部比价矩阵</p>
             <p class="section-note">一格就是一次搜索，点过的格子变成 ✓。鼠标停在某格会把整行整列一起提亮。没有直飞的组合会给出中转行程，对凑段反而更有利。</p>
           </div>
-          <button class="pill link-ish" data-copy-panel="panel-matrix" type="button">复制本页链接</button>
+          <div class="pill-row">
+            <button class="pill" id="matrixFlip" type="button">⇄ 切换为 西 → 东</button>
+            <button class="pill link-ish" data-copy-panel="panel-matrix" type="button">复制本页链接</button>
+          </div>
         </div>
         <div class="mx-wrap">
-          <table class="mx" id="matrix"><caption class="sr-only">东部与中部机场到西部机场的 Main Cabin 搜索矩阵</caption></table>
+          <table class="mx" id="matrix"><caption class="sr-only" id="matrixCaption">东部与中部机场到西部机场的 Main Cabin 搜索矩阵</caption></table>
         </div>
       </section>
 
@@ -696,7 +708,8 @@
           <span class="grow">整月日历一次看完一个月的放位与里程价。</span>
           <span class="count" id="awSeenCount"></span>
           <button class="pill" data-open-next type="button">打开下一条未看</button>
-          <button class="pill link-ish" data-clear-seen type="button">清除标记</button>
+          <button class="pill link-ish" data-clear-seen type="button">清除本页标记</button>
+          <button class="pill link-ish" data-undo-seen type="button" hidden>撤销清除</button>
         </div>
       </div>
 
@@ -767,7 +780,7 @@
     <datalist id="airportList"></datalist>
 
     <p class="footer">
-      按住 <kbd>⌘</kbd> / <kbd>Ctrl</kbd> 点击可在后台开新标签页。搜索结果是最终依据；参数、主题、已看标记与价格记录都保存在本机浏览器。重要记录请备份 JSON，CSV 用于分析。
+      按住 <kbd>⌘</kbd> / <kbd>Ctrl</kbd> 点击或用中键可在后台开新标签页，按 <kbd>N</kbd> 打开下一条未看（标记 48 小时自动过期）。参数、主题与价格记录保存在本机浏览器；重要记录请备份 JSON。
     </p>
   </div>
 
@@ -778,6 +791,7 @@
     const RESULTS_BASE = 'https://www.alaskaair.com/search/results';
     const STORAGE_KEY = 'atmos-search-console-v1';
     const SEEN_KEY = 'alaska-main-segment-launcher-seen-v1';
+    const SEEN_TTL_MS = 48 * 60 * 60 * 1000;
     const TRACKER_LEGACY_KEY = 'atmos-search-console-price-tracker-v1';
     const TRACKER_KEY = 'atmos-search-console-price-tracker-v2';
     const TRACKER_BACKUP_KEY = 'atmos-search-console-price-tracker-backup-v2';
@@ -800,7 +814,7 @@
       '出发日期': 'Departure date', '第二程日期': 'Second-leg date', '人数': 'Travelers', '日期模式': 'Date mode',
       'Flexible dates（整月日历）': 'Flexible dates (monthly calendar)', 'Exact date（指定当天）': 'Exact date (specific day)',
       '每个链接都固定现金票、单程、Main Cabin。': 'Every link is fixed to cash, one-way, Main Cabin.',
-      '打开下一条未看': 'Open next unseen', '清除标记': 'Clear markers',
+      '打开下一条未看': 'Open next unseen', '清除本页标记': 'Clear page markers', '撤销清除': 'Undo clear',
       '自定义搜索': 'Custom search', '两程凑 4 段': 'Two tickets · 4 segments', '价格记录器': 'Price tracker',
       '东西比价矩阵': 'East–West matrix', '西部短途刷段': 'West Coast short hops',
       '夏威夷岛内': 'Hawaii inter-island', '购票检查': 'Booking checklist',
@@ -810,6 +824,7 @@
       '先定起点和终点（点交换就能反向），再从下面挑中间停留的城市。第一程用出发日期，第二程用第二程日期。': 'Choose the start and end first (Swap reverses them), then choose a city for the break between tickets. Ticket 1 uses the departure date; ticket 2 uses the second-leg date.',
       '复制本页链接': 'Copy page links', '起点': 'Start', '终点': 'End', '常用方向': 'Quick routes',
       '东部 / 中部 → 西部比价矩阵': 'East / Central → West fare matrix',
+      '⇄ 切换为 西 → 东': '⇄ Switch to West → East',
       '一格就是一次搜索，点过的格子变成 ✓。鼠标停在某格会把整行整列一起提亮。没有直飞的组合会给出中转行程，对凑段反而更有利。': 'Each cell is one search; opened cells become ✓. Hovering highlights its row and column. Routes without a nonstop may surface connections, which can be useful for earning segments.',
       '东部与中部机场到西部机场的 Main Cabin 搜索矩阵': 'Main Cabin search matrix from East and Central airports to Western airports',
       '西部短途与周末目的地': 'Western short hops and weekend destinations',
@@ -833,7 +848,9 @@
       '亚洲门户与中国大陆': 'Asian gateways and Mainland China', '卡片右上角的标签是执飞这条线的 Atmos 伙伴。某个日期是直飞还是中转、要多少里程，都以日历里显示的为准。': 'The badge identifies the Atmos partner serving that route. The calendar is the source of truth for nonstop vs. connecting service and mileage price.',
       '美国 ↔ 欧洲门户': 'US ↔ European gateways', '按距离定价，含一次免费中停。东岸出发落在最便宜的价格带，西岸要贵一档。': 'Distance-based pricing includes one free stopover. East Coast departures fall in the lowest band; the West Coast is one band higher.',
       '搜之前先知道这些': 'Know these before searching',
-      '按住': 'Hold', '点击可在后台开新标签页。搜索结果是最终依据；参数、主题、已看标记与价格记录都保存在本机浏览器。重要记录请备份 JSON，CSV 用于分析。': 'while clicking to open a background tab. Search results are final; preferences, theme, opened markers, and price records stay in this browser. Back up important records as JSON; use CSV for analysis.'
+      '按住': 'Hold',
+      '点击或用中键可在后台开新标签页，按': 'while clicking (or middle-click) to open a background tab; press',
+      '打开下一条未看（标记 48 小时自动过期）。参数、主题与价格记录保存在本机浏览器；重要记录请备份 JSON。': 'to open the next unseen route (markers expire after 48h). Preferences, theme, and price records stay in this browser; back up important records as JSON.'
     };
 
     // Copy generated from route data rather than present in the initial DOM.
@@ -1118,6 +1135,7 @@
 
     let mode = 'cash';
     let direction = 'out';
+    let matrixDir = 'ew';
     let language = 'zh';
     let recents = { cash: [], award: [] };
     let trackerPlans = [];
@@ -1186,6 +1204,10 @@
         ['.mode-row', '搜索类型', 'Search type'],
         ['#mode-cash .tabs', '现金刷段搜索方式', 'Cash-segment search views'],
         ['#mode-award .tabs', '里程票搜索方式', 'Award-search views'],
+        ['[data-date-step="date1,-1"]', '前移出发日期', 'Previous departure date'],
+        ['[data-date-step="date1,1"]', '后移出发日期', 'Next departure date'],
+        ['[data-date-step="date2,-1"]', '前移第二程日期', 'Previous second-leg date'],
+        ['[data-date-step="date2,1"]', '后移第二程日期', 'Next second-leg date'],
         ['[data-month-step="-1"]', '上个月', 'Previous month'],
         ['[data-month-step="1"]', '下个月', 'Next month']
       ];
@@ -1283,14 +1305,39 @@
 
     function buildUrl(o, d, date) { return mode === 'award' ? awardUrl(o, d, date) : cashUrl(o, d, date); }
 
-    /* ---------- 已看过标记 ---------- */
+    /* ---------- 已看过标记（48 小时自动过期，按当前面板清除） ---------- */
 
-    let seen = new Set();
+    let seen = new Map();
+    let lastClearedSeen = null;
     try {
       const raw = JSON.parse(localStorage.getItem(SEEN_KEY));
-      if (Array.isArray(raw)) seen = new Set(raw);
+      const now = Date.now();
+      if (Array.isArray(raw)) {
+        raw.forEach(k => { if (typeof k === 'string') seen.set(k, now); });
+      } else if (raw && typeof raw === 'object') {
+        Object.entries(raw).forEach(([k, ts]) => {
+          if (typeof ts === 'number' && Number.isFinite(ts) && now - ts <= SEEN_TTL_MS) seen.set(k, ts);
+        });
+      }
     } catch (_) {}
-    function saveSeen() { try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seen])); } catch (_) {} }
+    function pruneSeen() {
+      const now = Date.now();
+      seen.forEach((ts, k) => { if (now - ts > SEEN_TTL_MS) seen.delete(k); });
+    }
+    function hasSeen(key) {
+      const ts = seen.get(key);
+      if (!ts) return false;
+      if (Date.now() - ts > SEEN_TTL_MS) { seen.delete(key); return false; }
+      return true;
+    }
+    function saveSeen() {
+      pruneSeen();
+      try { localStorage.setItem(SEEN_KEY, JSON.stringify(Object.fromEntries(seen))); } catch (_) {}
+    }
+    function markSeen(key) {
+      seen.set(key, Date.now());
+      saveSeen();
+    }
     function isFlexibleMode() {
       return (mode === 'award' ? el('awSearchMode').value : el('searchMode').value) === 'flexible';
     }
@@ -1305,13 +1352,14 @@
     function activePanel() { return activeBlock().querySelector('.tab-panel:not([hidden])'); }
 
     function refreshSeen() {
+      pruneSeen();
       const panel = activePanel();
       const links = panel ? [...panel.querySelectorAll('a[data-seen-key]')] : [];
-      links.forEach(a => a.classList.toggle('seen', seen.has(a.dataset.seenKey)));
+      links.forEach(a => a.classList.toggle('seen', hasSeen(a.dataset.seenKey)));
 
       const liveLinks = links.filter(a => a.hasAttribute('href'));
       const uniqueKeys = [...new Set(liveLinks.map(a => a.dataset.seenKey))];
-      const hit = uniqueKeys.filter(k => seen.has(k)).length;
+      const hit = uniqueKeys.filter(k => hasSeen(k)).length;
       const left = uniqueKeys.length - hit;
       el(mode === 'award' ? 'awSeenCount' : 'cashSeenCount').textContent = uniqueKeys.length
         ? msg(`本页已看 ${hit} / ${uniqueKeys.length}`, `Opened ${hit} / ${uniqueKeys.length}`)
@@ -1324,17 +1372,22 @@
           : msg('本页都看过了', 'All opened on this page');
         b.disabled = !left;
       });
+      activeBlock().querySelectorAll('[data-clear-seen]').forEach(b => {
+        b.hidden = !uniqueKeys.length;
+        b.disabled = !hit;
+      });
+      const canUndo = Boolean(lastClearedSeen && panel && lastClearedSeen.panelId === panel.id && lastClearedSeen.entries.length);
+      activeBlock().querySelectorAll('[data-undo-seen]').forEach(b => { b.hidden = !canUndo; });
     }
 
     // 逐条打开：每次点击只开一个窗口，不会被浏览器的弹窗拦截挡下
     function openNextUnseen() {
       const panel = activePanel();
       if (!panel) return;
-      const next = [...panel.querySelectorAll('a[href][data-seen-key]')].find(a => !seen.has(a.dataset.seenKey));
+      const next = [...panel.querySelectorAll('a[href][data-seen-key]')].find(a => !hasSeen(a.dataset.seenKey));
       if (!next) { showToast(msg('这个 tab 的链接都看过了', 'All links in this tab have been opened')); return; }
       window.open(next.href, '_blank', 'noopener');
-      seen.add(next.dataset.seenKey);
-      saveSeen();
+      markSeen(next.dataset.seenKey);
       refreshSeen();
     }
 
@@ -1358,7 +1411,7 @@
     function save() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          mode, direction, language, recents,
+          mode, direction, matrixDir, language, recents,
           theme: document.documentElement.dataset.theme || 'auto',
           date1: el('date1').value, date2: el('date2').value,
           pax: el('pax').value, searchMode: el('searchMode').value,
@@ -1387,6 +1440,7 @@
         if (tab === 'two' || tab === 'hawaii') p.set('d2', dateOf('date2'));
         if (el('pax').value !== '1') p.set('pax', el('pax').value);
         if (el('searchMode').value !== 'flexible') p.set('sm', el('searchMode').value);
+        if (tab === 'matrix' && matrixDir === 'we') p.set('md', 'we');
         if (tab === 'two') {
           const lo = codeOf('legOrigin'), ld = codeOf('legDest');
           if (lo.length === 3) p.set('lo', lo);
@@ -1973,6 +2027,8 @@
       notice.textContent = trackerNotice === 'blocked'
         ? msg('无法安全读取已有数据，已暂停写入。请点「备份 JSON」下载原始数据以便修复，不要清理浏览器数据。', 'Existing data could not be read safely; writes are paused. Use “Back up JSON” to download raw data for recovery. Do not clear browser data.')
         : msg('旧记录已保留为两张票方案；旧版数据仍保留在本机。未知中转机场标为 ?，请核对机场及逐段日期。原状态与段数保持不变。', 'Old records were retained as two-ticket plans; the original data remains in this browser. Unknown connection airports are shown as ?; review airports and individual dates. Original statuses and counts are unchanged.');
+      const allEffective = trackerPlans.map(p => trackerCalc(p).effectivePerSegment).filter(Number.isFinite);
+      const bestEffective = allEffective.length >= 2 ? Math.min(...allEffective) : null;
       const filter = el('trackerFilter').value, sort = el('trackerSort').value;
       const rows = trackerPlans.filter(p => filter === 'all' || planFlights(p).some(s => s.status === filter)).map(plan => ({ plan, calc: trackerCalc(plan) }));
       const order = { candidate: 0, mixed: 1, booked: 2, flown: 3 };
@@ -1984,10 +2040,12 @@
       });
       el('trackerRows').innerHTML = rows.map(({ plan, calc }) => {
         const id = escapeHTML(plan.id), status = planStatus(plan);
+        const isBest = bestEffective !== null && calc.effectivePerSegment !== null && Math.abs(calc.effectivePerSegment - bestEffective) < 0.005;
+        const effectiveNote = `${msg('全成本 / 实际段', 'All-in / actual segment')} ${formatMoney(calc.effectivePerSegment)}`;
         return `<article class="group tracker-plan-card"><div class="group-header"><div><h3 class="group-title">${escapeHTML(planRoute(plan))}</h3><span class="tracker-sub">${plan.tickets.length} ${msg('张票', plan.tickets.length === 1 ? 'ticket' : 'tickets')} · ${calc.segments} ${msg('实际段', calc.segments === 1 ? 'actual segment' : 'actual segments')} · ${calc.eligible} ${msg('已核对合资格段', calc.eligible === 1 ? 'verified eligible segment' : 'verified eligible segments')}${calc.outOfWindow ? ` · ${calc.outOfWindow} ${msg('段超窗口', 'outside window')}` : ''}</span></div>
-          <div class="pill-row"><span class="tracker-status ${status === 'mixed' ? 'candidate' : status}">${status === 'mixed' ? msg('混合状态', 'Mixed status') : statusText(status)}</span><button class="pill" data-track-edit="${id}" type="button">${msg('编辑', 'Edit')}</button><button class="pill link-ish" data-track-dup="${id}" type="button">${msg('复制', 'Duplicate')}</button><button class="pill link-ish" data-track-delete="${id}" type="button"${trackerStorageBlocked ? ' disabled' : ''}>${msg('删除', 'Delete')}</button></div></div>
+          <div class="pill-row">${isBest ? `<span class="tracker-best-badge">${msg('最优单价', 'Best value')}</span>` : ''}<span class="tracker-status ${status === 'mixed' ? 'candidate' : status}">${status === 'mixed' ? msg('混合状态', 'Mixed status') : statusText(status)}</span><button class="pill" data-track-edit="${id}" type="button">${msg('编辑', 'Edit')}</button><button class="pill link-ish" data-track-dup="${id}" type="button">${msg('复制', 'Duplicate')}</button><button class="pill link-ish" data-track-delete="${id}" type="button"${trackerStorageBlocked ? ' disabled' : ''}>${msg('删除', 'Delete')}</button></div></div>
           <div class="tracker-plan-metrics"><span>${msg('票价合计', 'Airfare total')} ${formatMoney(calc.airfare)}${calc.missingPrices ? ` (${msg('待补', 'pending')}: ${calc.missingPrices})` : ''}</span><span>${msg('方案额外成本', 'Plan extras')} ${formatMoney(calc.extras)}</span><span>${msg('全成本', 'All-in')} ${formatMoney(calc.total)}</span></div>
-          <p class="section-note">${msg('票价 / 实际段', 'Airfare / actual segment')} ${formatMoney(calc.farePerSegment)} · ${msg('全成本 / 实际段', 'All-in / actual segment')} ${formatMoney(calc.effectivePerSegment)} · ${msg('全成本 / 已核对合资格段', 'All-in / verified eligible segment')} ${formatMoney(calc.qualifyingPerSegment)}</p>
+          <p class="section-note">${msg('票价 / 实际段', 'Airfare / actual segment')} ${formatMoney(calc.farePerSegment)} · ${isBest ? `<span class="tracker-best-cost">${effectiveNote}</span>` : effectiveNote} · ${msg('全成本 / 已核对合资格段', 'All-in / verified eligible segment')} ${formatMoney(calc.qualifyingPerSegment)}</p>
           ${plan.note ? `<p class="section-note" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px">${escapeHTML(plan.note)}</p>` : ''}
           ${plan.tickets.map((ticket, ti) => {
             const first = ticket.segments[0], last = ticket.segments.at(-1);
@@ -2141,13 +2199,29 @@
     function renderMatrix() {
       const table = el('matrix');
       const date = dateOf('date1');
+      const westToEast = matrixDir === 'we';
+      el('matrixHeading').textContent = westToEast
+        ? msg('西部 → 东部 / 中部比价矩阵', 'West → East / Central fare matrix')
+        : msg('东部 / 中部 → 西部比价矩阵', 'East / Central → West fare matrix');
+      el('matrixFlip').textContent = westToEast
+        ? msg('⇄ 切换为 东 → 西', '⇄ Switch to East → West')
+        : msg('⇄ 切换为 西 → 东', '⇄ Switch to West → East');
+      el('matrixFlip').setAttribute('aria-pressed', String(westToEast));
       const caption = table.querySelector('caption');
+      if (caption) {
+        caption.textContent = westToEast
+          ? msg('西部机场到东部与中部机场的 Main Cabin 搜索矩阵', 'Main Cabin search matrix from Western airports to East and Central airports')
+          : msg('东部与中部机场到西部机场的 Main Cabin 搜索矩阵', 'Main Cabin search matrix from East and Central airports to Western airports');
+      }
       table.innerHTML = '';
       if (caption) table.appendChild(caption);
 
       const thead = document.createElement('thead');
       const headRow = document.createElement('tr');
-      headRow.innerHTML = `<th class="corner" scope="col">${msg('出发', 'From')} &nbsp;\\&nbsp; ${msg('到达', 'To')}</th>`
+      const cornerCopy = westToEast
+        ? `${msg('到达', 'To')} &nbsp;\\&nbsp; ${msg('出发', 'From')}`
+        : `${msg('出发', 'From')} &nbsp;\\&nbsp; ${msg('到达', 'To')}`;
+      headRow.innerHTML = `<th class="corner" scope="col">${cornerCopy}</th>`
         + MATRIX_DESTS.map(c => `<th scope="col" title="${airportName(c)}">${c}</th>`).join('')
         + `<th scope="col"><span class="sr-only">${msg('整行复制', 'Copy row')}</span>⧉</th>`;
       thead.appendChild(headRow);
@@ -2168,12 +2242,16 @@
           tr.appendChild(th);
           MATRIX_DESTS.forEach(dest => {
             const td = document.createElement('td');
-            if (origin !== dest) td.appendChild(makeLink(origin, dest, date, 'mx-cell', '', `${origin} → ${dest} · Main · ${date}`));
+            const [cellO, cellD] = westToEast ? [dest, origin] : [origin, dest];
+            if (cellO !== cellD) td.appendChild(makeLink(cellO, cellD, date, 'mx-cell', '', `${cellO} → ${cellD} · Main · ${date}`));
             tr.appendChild(td);
           });
           const tools = document.createElement('td');
           tools.className = 'tools';
-          tools.innerHTML = `<button class="pill" data-copy-row type="button" aria-label="${msg(`复制 ${origin} 这一行的链接`, `Copy links in the ${origin} row`)}">⧉</button>`;
+          const copyLabel = westToEast
+            ? msg(`复制飞往 ${origin} 这一行的链接`, `Copy links to ${origin}`)
+            : msg(`复制 ${origin} 出发这一行的链接`, `Copy links from ${origin}`);
+          tools.innerHTML = `<button class="pill" data-copy-row type="button" aria-label="${copyLabel}">⧉</button>`;
           tr.appendChild(tools);
           tbody.appendChild(tr);
         });
@@ -2605,7 +2683,14 @@
       saveTrackerFromForm();
     });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && e.target.matches('#trackerForm input.code')) e.preventDefault();
+      if (e.key === 'Enter' && e.target.matches?.('#trackerForm input.code')) { e.preventDefault(); return; }
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
+      if ((e.key === 'n' || e.key === 'N') && !e.target.matches?.('input, textarea, select, [contenteditable="true"]')) {
+        if (activePanel()?.querySelector('a[href][data-seen-key]')) {
+          e.preventDefault();
+          openNextUnseen();
+        }
+      }
     });
     document.addEventListener('keyup', e => {
       if (e.key === 'Enter' && !e.isComposing && e.target.matches('#trackerForm input.code')) {
@@ -2706,7 +2791,7 @@
         else pushRecent(codeOf('origin'), codeOf('destination'));
       }
       const link = target.closest('a[data-seen-key][href]');
-      if (link) { seen.add(link.dataset.seenKey); saveSeen(); refreshSeen(); return true; }
+      if (link) { markSeen(link.dataset.seenKey); refreshSeen(); return true; }
       return false;
     }
 
@@ -2748,6 +2833,26 @@
         direction = dir.dataset.dir;
         document.querySelectorAll('[data-dir]').forEach(b => b.setAttribute('aria-pressed', String(b === dir)));
         renderAll('direction');
+        return;
+      }
+
+      const dateStep = e.target.closest('[data-date-step]');
+      if (dateStep) {
+        const [id, deltaStr] = dateStep.dataset.dateStep.split(',');
+        const delta = Number(deltaStr);
+        const flexible = el('searchMode').value === 'flexible';
+        const next = flexible ? addMonths(dateOf(id), delta) : addDays(dateOf(id), delta);
+        const floor = id === 'date2' ? dateOf('date1') : todayISO();
+        el(id).value = next < floor ? floor : next;
+        renderAll(id);
+        return;
+      }
+
+      if (e.target.closest('#matrixFlip')) {
+        matrixDir = matrixDir === 'we' ? 'ew' : 'we';
+        renderMatrix();
+        refreshSeen();
+        save();
         return;
       }
 
@@ -2827,10 +2932,27 @@
       if (e.target.closest('[data-open-next]')) { openNextUnseen(); return; }
 
       if (e.target.closest('[data-clear-seen]')) {
-        seen.clear();
+        const panel = activePanel();
+        if (!panel) return;
+        const keys = [...new Set([...panel.querySelectorAll('a[href][data-seen-key]')].map(a => a.dataset.seenKey))].filter(k => hasSeen(k));
+        if (!keys.length) return;
+        lastClearedSeen = { panelId: panel.id, entries: keys.map(k => [k, seen.get(k)]) };
+        keys.forEach(k => seen.delete(k));
         saveSeen();
         refreshSeen();
-        showToast(msg('已清除全部标记', 'All opened markers cleared'));
+        showToast(msg(`已清除本页 ${keys.length} 条标记（可点「撤销清除」恢复）`, `Cleared ${keys.length} markers on this page (click “Undo clear” to restore)`));
+        return;
+      }
+
+      if (e.target.closest('[data-undo-seen]')) {
+        const panel = activePanel();
+        if (!lastClearedSeen || !panel || lastClearedSeen.panelId !== panel.id) return;
+        const count = lastClearedSeen.entries.length;
+        lastClearedSeen.entries.forEach(([k, ts]) => seen.set(k, ts));
+        lastClearedSeen = null;
+        saveSeen();
+        refreshSeen();
+        showToast(msg(`已恢复 ${count} 条已看标记`, `Restored ${count} opened markers`));
         return;
       }
 
@@ -2870,6 +2992,7 @@
       el('destination').value = (qMode === 'cash' && resolveAirportCode(q.get('d')) ? resolveAirportCode(q.get('d')) : saved.destination) || 'SEA';
       el('legOrigin').value = (qMode === 'cash' && resolveAirportCode(q.get('lo')) ? resolveAirportCode(q.get('lo')) : saved.legOrigin) || 'SAN';
       el('legDest').value = (qMode === 'cash' && resolveAirportCode(q.get('ld')) ? resolveAirportCode(q.get('ld')) : saved.legDest) || 'NYC';
+      matrixDir = (qMode === 'cash' && ['ew','we'].includes(q.get('md')) ? q.get('md') : saved.matrixDir) === 'we' ? 'we' : 'ew';
       normalizeDates('init');
 
       trackerPlans = loadTrackerPlans();

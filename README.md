@@ -15,13 +15,13 @@
 
 ### 现金 Main 搜索
 
-- Flexible dates 整月日历与 Exact date 指定日期两种链接。
+- Flexible dates 整月日历与 Exact date 指定日期两种链接，配快捷翻月 / 翻天按钮。
 - 自定义机场、中英文城市 / 机场名检索提示、一键送入记录器与最近搜索。
 - 两张单程票的 **2 + 2 = 4 段**规划器。
-- 东部 / 中部 → 西部比价矩阵（移动端横滑保留分区标题）。
+- 东部 / 中部 ↔ 西部双向比价矩阵（支持一键切换东→西 / 西→东，移动端横滑保留分区标题）。
 - 西部短途与夏威夷岛内预设路线。
 - 所有现金搜索链接固定为单程、现金票、Main Cabin，并支持分享当前搜索视图链接。
-- 按月 / 按日自动对齐的已看标记（支持左键与鼠标中键）、逐条打开、整组复制以及浅色 / 深色主题。
+- 按月 / 按日自动对齐的已看标记（支持左键与中键、48 小时自动过期、按当前页清除与一键撤销）、快捷键 `N` 逐条打开下一条未看、整组复制以及浅色 / 深色主题。
 
 ### 价格记录器
 
@@ -30,7 +30,7 @@
 - 分开买的票点击「添加另一张票」，归入同一方案；酒店、地面交通等额外费用在方案层只计一次。
 - 每个航段分别记录机场、当地出发日期、候选 / 已购 / 已飞状态与资格核对；已存方案卡片上可直接行内切换状态、核对资格或复制方案。
 - 中转机场在相邻航段之间自动同步；改变机场后需重新核对对应航段资格。
-- 分别展示票价 / 实际段、全成本 / 实际段和全成本 / 已核对合资格段。未填票价是「待补」，不当作零元。
+- 分别展示票价 / 实际段、全成本 / 实际段和全成本 / 已核对合资格段，并在多套方案中自动标出「最优单价」。未填票价是「待补」，不当作零元。
 - 只有已飞且确认资格的航段计入完成进度；已购待飞只计预计进度。目标可选 4 / 8 / 20 段或自定义，并可选填挑战开始日自动核对 **180 天飞行窗口**。
 - 支持筛选、排序、编辑、复制、删除、JSON 完整备份 / 合并导入、新版与旧版 CSV 导入恢复以及上一次修改前恢复。
 - 新版 CSV 每行一个实际航段：整张票价只在该票首段出现，方案额外成本只在方案首行出现，避免重复求和。
@@ -73,13 +73,13 @@ Switch between 中文 and English at any time from the top-right control. Langua
 
 ### Cash Main search
 
-- Flexible-date monthly calendars and exact-date result links.
+- Flexible-date monthly calendars and exact-date result links, with quick date / month steppers.
 - Custom airport search, bilingual city / airport-name suggestions, one-click tracking, and recent routes.
 - A two-ticket planner for building **2 + 2 = 4 segments**.
-- An East / Central → West fare-comparison matrix with sticky region labels on horizontal scroll.
+- A bidirectional East / Central ↔ West fare-comparison matrix with sticky region labels on horizontal scroll.
 - Western short-haul and Hawaii inter-island presets.
 - Every cash-search URL is fixed to one-way, cash, Main Cabin, with shareable view URLs.
-- Month- or date-aligned opened markers (left-click and middle-click), open-next controls, group copying, and light / dark themes.
+- Month- or date-aligned opened markers (left- and middle-click, 48-hour auto-expiry, per-page clear with undo), `N` shortcut to open the next unseen route, group copying, and light / dark themes.
 
 ### Price tracker
 
@@ -88,7 +88,7 @@ Switch between 中文 and English at any time from the top-right control. Langua
 - Use “Add another ticket” for separately purchased tickets in the same plan. Plan-level hotel / ground-transport extras are counted once.
 - Record airports, local departure dates, Candidate / Booked / Flown status, and eligibility separately for each flight, with inline status / eligibility controls and plan duplication on saved cards.
 - Connection airports synchronize between adjacent flights. Changing an airport requires rechecking eligibility for the affected flights.
-- Compare airfare per actual segment, all-in cost per actual segment, and all-in cost per verified eligible segment. Missing fares remain pending, never zero.
+- Compare airfare per actual segment, all-in cost per actual segment, and all-in cost per verified eligible segment, automatically badging the best-value plan when comparing multiple options. Missing fares remain pending, never zero.
 - Only verified Flown segments count as completed. Eligible Booked segments count toward projected progress only. Choose 4 / 8 / 20 segments or a custom goal, and optionally set a challenge start date to validate the **180-day flying window**.
 - Filter, sort, edit, duplicate, delete, export / merge-import full JSON backups, import both new and legacy CSV exports, and restore the previous revision.
 - New CSV exports have one row per flight: the whole-ticket fare appears only on its first flight, and plan extras only on the plan's first row, preventing double counting.
