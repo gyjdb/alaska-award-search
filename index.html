@@ -118,7 +118,7 @@
     .pill.link-ish { border-color: transparent; background: transparent; color: var(--text-link); padding: 4px 8px; }
     .pill.link-ish:hover { background: var(--surface-soft); }
 
-    .mode-row { margin: 1.25rem 0 1rem; }
+    .mode-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; margin: 1.25rem 0 1rem; }
     .mode-pill { font-size: 14px; padding: 6px 18px; }
     .theme-row { gap: 4px; }
     .theme-row .pill { font-size: 12px; padding: 3px 10px; }
@@ -146,7 +146,9 @@
     }
     input[type="date"], select { cursor: pointer; }
     select { padding-right: 28px; }
-    input.code { width: 5.6em; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+    input.code { width: 5.6em; letter-spacing: 0.06em; font-weight: 500; transition: width .15s ease; }
+    input.code:focus { width: 10.5em; letter-spacing: normal; }
+    .month-step { padding: 4px 9px; font-size: 13px; line-height: 1.2; }
     input::placeholder { color: var(--text-tertiary); opacity: .72; }
 
     .controls-sub { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
@@ -267,9 +269,9 @@
       font-weight: 500; font-variant-numeric: tabular-nums;
       overflow: hidden; text-overflow: ellipsis;
     }
-    .tracker-metric .label { display: block; margin-top: 3px; color: var(--text-tertiary); font-size: 11px; white-space: nowrap; }
+    .tracker-metric .label { display: block; margin-top: 3px; color: var(--text-tertiary); font-size: 11px; white-space: normal; }
     .tracker-progress-card { grid-column: 1 / -1; padding: 12px 14px; }
-    .tracker-progress-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 7px; font-size: 12px; color: var(--text-secondary); }
+    .tracker-progress-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 7px; font-size: 12px; color: var(--text-secondary); }
     .tracker-progress-head b { color: var(--text-primary); font-weight: 500; font-variant-numeric: tabular-nums; }
     .tracker-progress {
       height: 8px; overflow: hidden; border-radius: 999px;
@@ -280,12 +282,10 @@
     .tracker-form { padding-top: 1.15rem; }
     .tracker-form-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 14px; }
     .form-field { display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-width: 0; }
-    .form-field label, .form-label { color: var(--text-secondary); font-size: 12px; font-weight: 500; }
+    .form-field label { color: var(--text-secondary); font-size: 12px; font-weight: 500; }
     .form-field input, .form-field select { width: 100%; min-width: 0; }
-    .form-field input.code { width: 100%; }
+    .form-field input.code, .form-field input.code:focus { width: 100%; }
     .form-span-2 { grid-column: span 2; }
-    .form-span-4 { grid-column: 1 / -1; }
-    .tracker-second-start { grid-column-start: 1; }
     .inline-check {
       display: flex; align-items: flex-start; gap: 8px; min-height: 39px; padding: 8px 10px;
       border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--bg);
@@ -299,34 +299,37 @@
     }
     .tracker-preview strong { color: var(--text-primary); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
     .tracker-preview.warn { background: rgba(143, 84, 25, .1); color: var(--text-warn); }
-    .tracker-searches { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tracker-searches .pill { white-space: nowrap; }
     .tracker-form-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 12px; }
 
     .tracker-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
     .tracker-toolbar .filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .tracker-toolbar label { color: var(--text-secondary); font-size: 12px; }
-    .tracker-table-wrap { overflow: auto; background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-lg); }
-    .tracker-table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 12px; line-height: 1.45; }
-    .tracker-table th, .tracker-table td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 0.5px solid var(--border); }
-    .tracker-table th { background: var(--surface-soft); color: var(--text-secondary); font-size: 11px; font-weight: 500; white-space: nowrap; }
-    .tracker-table tbody tr:last-child td { border-bottom: 0; }
-    .tracker-table tbody tr:hover td { background: var(--surface-soft); }
-    .tracker-route { display: block; color: var(--text-primary); font-size: 13px; font-weight: 500; white-space: nowrap; }
     .tracker-sub { display: block; margin-top: 2px; color: var(--text-tertiary); font-size: 10px; }
-    .tracker-number { white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .tracker-best { color: var(--text-success); font-weight: 500; }
-    .tracker-status { display: inline-block; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .tracker-status { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; white-space: nowrap; }
     .tracker-status.candidate { color: var(--text-secondary); background: var(--surface-soft); }
     .tracker-status.booked { color: var(--text-accent); background: var(--accent-wash); }
     .tracker-status.flown { color: var(--text-success); background: var(--success-wash); }
-    .tracker-verified { display: block; margin-top: 4px; color: var(--text-success); font-size: 10px; }
-    .tracker-unverified { display: block; margin-top: 4px; color: var(--text-warn); font-size: 10px; }
-    .tracker-actions { display: flex; gap: 4px; flex-wrap: wrap; min-width: 155px; }
-    .tracker-actions .pill { padding: 3px 8px; font-size: 11px; }
+    select.inline-status {
+      font-size: 11px; padding: 2px 22px 2px 8px; border-radius: 999px; border: 0.5px solid var(--border-strong);
+      line-height: 1.4; height: auto;
+    }
+    select.inline-status.candidate { color: var(--text-secondary); background: var(--surface-soft); }
+    select.inline-status.booked { color: var(--text-accent); background: var(--accent-wash); border-color: var(--text-accent); }
+    select.inline-status.flown { color: var(--text-success); background: var(--success-wash); border-color: var(--text-success); }
+    button.inline-elig {
+      font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 0.5px dashed var(--border-strong);
+      background: transparent; cursor: pointer;
+    }
+    button.inline-elig.verified { color: var(--text-success); border-style: solid; border-color: var(--text-success); background: var(--success-wash); }
+    button.inline-elig.unverified { color: var(--text-warn); }
+    button.inline-elig:disabled, select.inline-status:disabled { opacity: .55; pointer-events: none; }
+    .tracker-unverified { display: inline-block; margin-top: 4px; color: var(--text-warn); font-size: 11px; }
+    .tracker-out-window {
+      display: inline-block; padding: 1px 7px; border-radius: 999px;
+      background: rgba(143, 84, 25, .14); color: var(--text-warn); font-size: 11px;
+    }
     .tracker-empty { padding: 24px 16px; text-align: center; color: var(--text-tertiary); font-size: 13px; }
     .tracker-empty[hidden] { display: none; }
-    .tracker-note { max-width: 180px; overflow-wrap: anywhere; }
     .ticket-editor { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px; margin: 12px 0; }
     .ticket-editor .group-header { align-items: center; }
     .flight-editor { display: grid; grid-template-columns: 28px 1fr 1fr 1.5fr 1.2fr; gap: 8px; align-items: end; padding: 12px 0; border-top: 1px solid var(--border); }
@@ -335,13 +338,13 @@
     .ticket-price-field { max-width: 240px; margin: 8px 0 12px; }
     .tracker-plan-card { padding: 16px; }
     .saved-ticket { border-top: 1px solid var(--border); padding: 12px 0 2px; margin-top: 12px; }
-    .saved-flight { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; }
+    .saved-flight { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; }
     .tracker-plan-metrics { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0; font-size: 13px; }
     .tracker-banner { padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); font-size: 13px; color: var(--text-warn); }
     .tracker-banner[hidden] { display: none; }
-    .tracker-metric .label { white-space: normal; }
-    .tracker-goal input { width: 6em; }
-    .tracker-progress-head { flex-wrap: wrap; }
+    .tracker-goal input { width: 5.5em; }
+    .tracker-window { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); }
+    .tracker-window input[type="date"] { font-size: 12px; padding: 4px 8px; }
     @media (max-width: 640px) {
       .flight-editor { grid-template-columns: 22px 1fr 1fr; }
       .flight-editor .flight-date { grid-column: 2; }
@@ -383,12 +386,12 @@
     .mx thead th.corner { z-index: 4; text-align: left; padding-left: 14px; color: var(--text-secondary); font-weight: 400; }
     .mx thead th.corner, .mx .mx-origin { position: sticky; left: 0; }
     .mx .region th {
-      position: sticky; left: 0;
       padding: 5px 14px; background: var(--surface-soft);
       border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border);
       text-align: left; font-size: 10px; font-weight: 500;
       text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-tertiary);
     }
+    .mx-region-label { position: sticky; left: 14px; display: inline-block; }
     .mx .mx-origin {
       z-index: 2; padding: 6px 10px 6px 14px;
       background: var(--surface); border-bottom: 0.5px solid var(--border);
@@ -413,7 +416,7 @@
 
     .seen-mark { display: none; }
     a.seen .seen-mark { display: inline; margin-left: 4px; color: var(--text-success); font-weight: 500; }
-    a.route-link.seen, a.leg.seen, a.date-link.seen { color: var(--text-tertiary); background: var(--surface); border-style: dashed; }
+    a.route-link.seen, a.leg.seen, a.date-link.seen, a.pill.seen { color: var(--text-tertiary); background: var(--surface); border-style: dashed; }
     a.route-link.seen .meta, a.leg.seen .when { color: var(--text-tertiary); }
     a.mx-cell.seen { color: var(--text-success); background: var(--success-wash); }
     a.mx-cell.seen::before { content: "✓"; }
@@ -453,14 +456,12 @@
       .stop-row a.leg { grid-column: span 2; }
       .stop-row [data-track-stop] { grid-column: span 2; justify-self: stretch; }
       .tracker-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .tracker-wide-mobile { grid-column: span 2; }
       .tracker-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .form-span-4 { grid-column: 1 / -1; }
     }
 
     @media (max-width: 460px) {
       .tracker-form-grid { grid-template-columns: 1fr; }
-      .form-span-2, .form-span-4 { grid-column: 1; }
+      .form-span-2 { grid-column: 1; }
       .tracker-form-actions { justify-content: stretch; }
       .tracker-form-actions .pill { flex: 1; }
     }
@@ -499,9 +500,12 @@
       <li><b>1</b> 次免费中停</li><li>避开 BA 的飞机</li>
     </ul>
 
-    <div class="pill-row mode-row" role="group" aria-label="搜索类型">
-      <button class="pill mode-pill" data-mode="cash" aria-pressed="true" type="button">现金刷段</button>
-      <button class="pill mode-pill" data-mode="award" aria-pressed="false" type="button">里程票</button>
+    <div class="mode-bar">
+      <div class="pill-row mode-row" role="group" aria-label="搜索类型">
+        <button class="pill mode-pill" data-mode="cash" aria-pressed="true" type="button">现金刷段</button>
+        <button class="pill mode-pill" data-mode="award" aria-pressed="false" type="button">里程票</button>
+      </div>
+      <button class="pill link-ish" id="shareView" type="button">分享当前视图</button>
     </div>
 
     <!-- ════════ 现金刷段 ════════ -->
@@ -552,15 +556,16 @@
           <div class="controls-row">
             <div class="control-group">
               <label for="origin">出发</label>
-              <input class="code" id="origin" list="airportList" maxlength="3" placeholder="SAN" autocomplete="off" spellcheck="false">
+              <input class="code" id="origin" list="airportList" maxlength="30" placeholder="SAN" autocomplete="off" spellcheck="false">
             </div>
             <button class="pill" data-swap="origin,destination" type="button">⇄ 交换</button>
             <div class="control-group">
               <label for="destination">到达</label>
-              <input class="code" id="destination" list="airportList" maxlength="3" placeholder="SEA" autocomplete="off" spellcheck="false">
+              <input class="code" id="destination" list="airportList" maxlength="30" placeholder="SEA" autocomplete="off" spellcheck="false">
             </div>
             <a class="pill" id="customGo" target="_blank" rel="noopener noreferrer">搜索 Main →</a>
             <button class="pill link-ish" data-copy-link="customGo" type="button">复制链接</button>
+            <button class="pill" id="customTrack" type="button">＋ 记录</button>
           </div>
           <div class="controls-sub" id="recentCash" hidden><span class="controls-sub-label">最近搜过</span></div>
           <div class="hint" id="customHint" role="status" aria-live="polite"></div>
@@ -582,12 +587,12 @@
           <div class="controls-row">
             <div class="control-group">
               <label for="legOrigin">起点</label>
-              <input class="code" id="legOrigin" list="airportList" maxlength="3" placeholder="SAN" autocomplete="off" spellcheck="false">
+              <input class="code" id="legOrigin" list="airportList" maxlength="30" placeholder="SAN" autocomplete="off" spellcheck="false">
             </div>
             <button class="pill" data-swap="legOrigin,legDest" type="button">⇄ 交换</button>
             <div class="control-group">
               <label for="legDest">终点</label>
-              <input class="code" id="legDest" list="airportList" maxlength="3" placeholder="NYC" autocomplete="off" spellcheck="false">
+              <input class="code" id="legDest" list="airportList" maxlength="30" placeholder="NYC" autocomplete="off" spellcheck="false">
             </div>
           </div>
           <div class="controls-sub" id="presetRow"><span class="controls-sub-label">常用方向</span></div>
@@ -652,7 +657,9 @@
         <div class="controls-row">
           <div class="control-group">
             <label for="awMonth">搜索月份</label>
+            <button class="pill month-step" data-month-step="-1" type="button" aria-label="上个月">‹</button>
             <input type="date" id="awMonth">
+            <button class="pill month-step" data-month-step="1" type="button" aria-label="下个月">›</button>
           </div>
           <div class="control-group">
             <span class="control-label" id="dirLabel">方向</span>
@@ -674,6 +681,13 @@
           <div class="control-group">
             <label for="awPax">人数</label>
             <select id="awPax"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+          </div>
+          <div class="control-group">
+            <label for="awSearchMode">日期模式</label>
+            <select id="awSearchMode">
+              <option value="flexible">Flexible dates（整月日历）</option>
+              <option value="exact">Exact date（指定当天）</option>
+            </select>
           </div>
         </div>
         <div class="controls-sub" id="awPresets"><span class="controls-sub-label">常用月份</span></div>
@@ -704,12 +718,12 @@
           <div class="controls-row">
             <div class="control-group">
               <label for="awOrigin">出发</label>
-              <input class="code" id="awOrigin" list="airportList" maxlength="3" placeholder="SFO" autocomplete="off" spellcheck="false">
+              <input class="code" id="awOrigin" list="airportList" maxlength="30" placeholder="SFO" autocomplete="off" spellcheck="false">
             </div>
             <button class="pill" data-swap="awOrigin,awDest" type="button">⇄ 交换</button>
             <div class="control-group">
               <label for="awDest">到达</label>
-              <input class="code" id="awDest" list="airportList" maxlength="3" placeholder="HKG" autocomplete="off" spellcheck="false">
+              <input class="code" id="awDest" list="airportList" maxlength="30" placeholder="HKG" autocomplete="off" spellcheck="false">
             </div>
             <a class="pill" id="awGo" target="_blank" rel="noopener noreferrer">搜索里程票 →</a>
             <button class="pill link-ish" data-copy-link="awGo" type="button">复制链接</button>
@@ -717,7 +731,7 @@
           <div class="controls-sub" id="recentAward" hidden><span class="controls-sub-label">最近搜过</span></div>
           <div class="hint" id="awHint" role="status" aria-live="polite"></div>
           <p class="region-label">前后对比</p>
-          <p class="section-note">同一条航线，相邻三个月的里程日历一起打开。放位常常按月成片出现，前后各看一个月很值。</p>
+          <p class="section-note" id="awStripNote">同一条航线，相邻三个月的里程日历一起打开。放位常常按月成片出现，前后各看一个月很值。</p>
           <div class="date-strip months" id="awStrip"></div>
         </div>
       </section>
@@ -782,7 +796,7 @@
       '天内飞完': 'days to complete', 'Saver / 里程票不算': 'Saver / award tickets excluded',
       '欧洲商务 · 东岸': 'Europe business · East Coast', 'JAL 商务': 'JAL business',
       '次免费中停': 'free stopover', '避开 BA 的飞机': 'Avoid BA-operated flights',
-      '现金刷段': 'Cash segments', '里程票': 'Award travel',
+      '现金刷段': 'Cash segments', '里程票': 'Award travel', '分享当前视图': 'Share current view',
       '出发日期': 'Departure date', '第二程日期': 'Second-leg date', '人数': 'Travelers', '日期模式': 'Date mode',
       'Flexible dates（整月日历）': 'Flexible dates (monthly calendar)', 'Exact date（指定当天）': 'Exact date (specific day)',
       '每个链接都固定现金票、单程、Main Cabin。': 'Every link is fixed to cash, one-way, Main Cabin.',
@@ -791,29 +805,10 @@
       '东西比价矩阵': 'East–West matrix', '西部短途刷段': 'West Coast short hops',
       '夏威夷岛内': 'Hawaii inter-island', '购票检查': 'Booking checklist',
       '出发': 'From', '到达': 'To', '⇄ 交换': '⇄ Swap', '搜索 Main →': 'Search Main →',
-      '复制链接': 'Copy link', '最近搜过': 'Recent', '前后对比': 'Nearby dates',
+      '复制链接': 'Copy link', '＋ 记录': '+ Track', '最近搜过': 'Recent', '前后对比': 'Nearby dates',
       '两张单程票，各选 1 stop，2 + 2 = 4 段': 'Two one-way tickets, each with 1 stop: 2 + 2 = 4 segments',
       '先定起点和终点（点交换就能反向），再从下面挑中间停留的城市。第一程用出发日期，第二程用第二程日期。': 'Choose the start and end first (Swap reverses them), then choose a city for the break between tickets. Ticket 1 uses the departure date; ticket 2 uses the second-leg date.',
       '复制本页链接': 'Copy page links', '起点': 'Start', '终点': 'End', '常用方向': 'Quick routes',
-      'Main 票价与 qualifying segments 记录器': 'Main fares and qualifying-segment tracker',
-      '一条记录代表两张单程票。请在点进结果、选好实际中转后，按你本人承担的含税金额填写（多人同行不要填整单总额）；只有「已购 / 已飞」且亲自核对过资格的航段，才计入 8 段进度。': 'Each record represents two one-way tickets. After choosing the actual connections, enter your own tax-inclusive share (not the full group total). Only Booked / Flown segments whose eligibility you verified count toward the 8-segment goal.',
-      '导出 CSV': 'Export CSV', '记录一套方案': 'Add a plan',
-      '可以先只存路线，看到价格后再回来补齐或更新。': 'You can save the route first and add or update prices later.',
-      '停留城市': 'Break city', '最终目的地': 'Final destination', '状态': 'Status',
-      '候选': 'Candidate', '已购': 'Booked', '已飞': 'Flown', '第一程日期': 'Ticket 1 date',
-      '第一张 Main 票价（USD）': 'Ticket 1 Main fare (USD)', '第一张实际航段': 'Ticket 1 actual segments',
-      '第二张 Main 票价（USD）': 'Ticket 2 Main fare (USD)', '第二张实际航段': 'Ticket 2 actual segments',
-      '酒店 / 地面交通等（USD）': 'Hotel / ground transport (USD)', '资格核对': 'Eligibility check',
-      '已确认 Main 且每个实际航段均符合挑战资格': 'Main confirmed and every actual segment is challenge-eligible',
-      '备注': 'Notes', '填入路线和价格后，这里会算每段成本。': 'Enter a route and prices to calculate cost per segment.',
-      '搜索第一程': 'Search ticket 1', '搜索第二程': 'Search ticket 2', '取消编辑': 'Cancel edit', '保存方案': 'Save plan',
-      '显示': 'Show', '全部状态': 'All statuses', '排序': 'Sort',
-      '全成本 / 段最低': 'Lowest all-in / segment', '纯票价 / 段最低': 'Lowest airfare / segment',
-      '总成本最低': 'Lowest total cost', '最近更新': 'Recently updated',
-      '已记录的两张单程 Main 票价方案': 'Saved two-ticket Main-fare plans',
-      '路线 / 日期': 'Route / dates', '两张票价': 'Two fares', '航段': 'Segments',
-      '每段成本': 'Cost / segment', '操作': 'Actions',
-      '还没有方案。可以从「两程凑 4 段」点“＋ 记录”，也可以直接在上面填写。': 'No plans yet. Use “+ Track” in Two tickets · 4 segments, or enter one above.',
       '东部 / 中部 → 西部比价矩阵': 'East / Central → West fare matrix',
       '一格就是一次搜索，点过的格子变成 ✓。鼠标停在某格会把整行整列一起提亮。没有直飞的组合会给出中转行程，对凑段反而更有利。': 'Each cell is one search; opened cells become ✓. Hovering highlights its row and column. Routes without a nonstop may surface connections, which can be useful for earning segments.',
       '东部与中部机场到西部机场的 Main Cabin 搜索矩阵': 'Main Cabin search matrix from East and Central airports to Western airports',
@@ -840,8 +835,6 @@
       '搜之前先知道这些': 'Know these before searching',
       '按住': 'Hold', '点击可在后台开新标签页。搜索结果是最终依据；参数、主题、已看标记与价格记录都保存在本机浏览器。重要记录请备份 JSON，CSV 用于分析。': 'while clicking to open a background tab. Search results are final; preferences, theme, opened markers, and price records stay in this browser. Back up important records as JSON; use CSV for analysis.'
     };
-
-    const PLACEHOLDER_COPY = {};
 
     // Copy generated from route data rather than present in the initial DOM.
     const DATA_EN = {
@@ -884,9 +877,6 @@
       'AA 自家飞机 · 无燃油附加费': 'AA-operated · no fuel surcharge',
       'BA 的飞机附加费很高，尽量挑 AA 自家的': 'BA-operated flights carry high surcharges; prefer AA-operated flights.',
       'Condor 或 AA 自家飞机 · 无附加费': 'Condor- or AA-operated · no surcharge',
-      '26年9月 · 返美': 'Sep 2026 · Return to US', '26年12月 · 回国': 'Dec 2026 · To China',
-      '27年1月 · 返美': 'Jan 2027 · Return to US', '27年6月 · 回国': 'Jun 2027 · To China',
-      '27年9月 · 返美': 'Sep 2027 · Return to US',
       'American（或 BA / Condor）': 'American (or BA / Condor)',
       '标签就是执飞这条线的 Atmos 伙伴': 'The badge identifies the Atmos partner serving the route',
       '某个日期是直飞还是中转、要多少里程，一切以日历里显示的为准，页面不做任何预判。': 'The calendar is the source of truth for nonstop vs. connecting service and mileage price; this page makes no assumptions.',
@@ -900,29 +890,86 @@
       'Cathay 的 saver premium 舱位极难放，基本等于没有；JAL 商务舱（单程约 60k）才是现实里的 premium 甜点，经济舱容易得多。Cathay / JAL / Starlux / Korean 都没有燃油附加费，Hainan、BA 和 Icelandair 会加。Atmos 还会屏蔽起飞前约 72 小时内的很多伙伴奖励票，每张票收一笔小额伙伴出票费，并且会显示「幽灵」舱位（下单时报错），遇到失败就换个日期再试。': 'Cathay saver premium space is exceptionally rare; JAL business (about 60k one-way) is the more realistic premium sweet spot, while economy is much easier. Cathay / JAL / Starlux / Korean have no fuel surcharges; Hainan, BA, and Icelandair do. Atmos may hide many partner awards within roughly 72 hours of departure, charges a small partner booking fee per ticket, and sometimes shows phantom space that fails at checkout—try another date if that happens.'
     };
 
+    // [code, zhName, enName (defaults to zhName), extra search aliases]
     const AIRPORTS = [
-      ['NYC','New York 全部机场'], ['JFK','New York JFK'], ['EWR','Newark'],
-      ['BOS','Boston'], ['PHL','Philadelphia'], ['BWI','Baltimore'], ['DCA','Washington Reagan'], ['IAD','Washington Dulles'],
-      ['RDU','Raleigh-Durham'], ['ATL','Atlanta'], ['MIA','Miami'], ['MCO','Orlando'], ['TPA','Tampa'], ['FLL','Fort Lauderdale'],
-      ['ORD','Chicago O’Hare'], ['CHI','Chicago 全部机场'], ['MSP','Minneapolis'], ['DTW','Detroit'],
-      ['STL','St. Louis'], ['MCI','Kansas City'], ['BNA','Nashville'], ['DEN','Denver'],
-      ['DFW','Dallas'], ['AUS','Austin'], ['IAH','Houston'], ['SAT','San Antonio'], ['MSY','New Orleans'],
-      ['SEA','Seattle'], ['PDX','Portland'], ['SFO','San Francisco'], ['SJC','San Jose'], ['OAK','Oakland'],
-      ['LAX','Los Angeles'], ['SAN','San Diego'], ['SNA','Orange County'], ['ONT','Ontario CA'], ['BUR','Burbank'],
-      ['PSP','Palm Springs'], ['SMF','Sacramento'], ['FAT','Fresno'], ['RNO','Reno'], ['LAS','Las Vegas'], ['PHX','Phoenix'],
-      ['SLC','Salt Lake City'], ['GEG','Spokane'], ['BOI','Boise'], ['RDM','Bend / Redmond'], ['EUG','Eugene'],
-      ['MFR','Medford'], ['BLI','Bellingham'], ['PSC','Pasco'], ['ANC','Anchorage'],
-      ['HNL','Honolulu'], ['OGG','Kahului / Maui'], ['LIH','Lihue / Kauai'], ['KOA','Kona'], ['ITO','Hilo'],
-      ['HKG','香港'], ['TYO','东京 全部机场'], ['HND','东京羽田'], ['NRT','东京成田'], ['TPE','台北'],
-      ['ICN','首尔仁川'], ['PVG','上海浦东'], ['PEK','北京首都'], ['CAN','广州'], ['SZX','深圳'],
-      ['MAD','Madrid'], ['HEL','Helsinki'], ['DUB','Dublin'], ['CDG','Paris CDG'], ['LHR','London Heathrow'], ['FRA','Frankfurt']
+      ['NYC','纽约 全部机场','New York · all airports','纽约,new york'],
+      ['JFK','纽约 JFK','New York JFK','肯尼迪'],
+      ['EWR','纽瓦克','Newark'],
+      ['BOS','波士顿','Boston'],
+      ['PHL','费城','Philadelphia'],
+      ['BWI','巴尔的摩','Baltimore'],
+      ['DCA','华盛顿里根','Washington Reagan','里根'],
+      ['IAD','华盛顿杜勒斯','Washington Dulles','华盛顿,杜勒斯,washington'],
+      ['RDU','Raleigh-Durham'],
+      ['ATL','亚特兰大','Atlanta'],
+      ['MIA','迈阿密','Miami'],
+      ['MCO','奥兰多','Orlando'],
+      ['TPA','坦帕','Tampa'],
+      ['FLL','劳德代尔堡','Fort Lauderdale'],
+      ['ORD','芝加哥 O’Hare','Chicago O’Hare','奥黑尔,ohare'],
+      ['CHI','芝加哥 全部机场','Chicago · all airports','芝加哥,chicago'],
+      ['MSP','明尼阿波利斯','Minneapolis'],
+      ['DTW','底特律','Detroit'],
+      ['STL','圣路易斯','St. Louis'],
+      ['MCI','堪萨斯城','Kansas City'],
+      ['BNA','纳什维尔','Nashville'],
+      ['DEN','丹佛','Denver'],
+      ['DFW','达拉斯','Dallas'],
+      ['AUS','奥斯汀','Austin'],
+      ['IAH','休斯顿','Houston'],
+      ['SAT','圣安东尼奥','San Antonio'],
+      ['MSY','新奥尔良','New Orleans'],
+      ['SEA','西雅图','Seattle'],
+      ['PDX','波特兰','Portland'],
+      ['SFO','旧金山','San Francisco','三藩,三藩市'],
+      ['SJC','圣何塞','San Jose'],
+      ['OAK','奥克兰','Oakland'],
+      ['LAX','洛杉矶','Los Angeles'],
+      ['SAN','圣地亚哥','San Diego','圣迭戈'],
+      ['SNA','橙县','Orange County','尔湾,irvine'],
+      ['ONT','安大略 CA','Ontario CA','安大略'],
+      ['BUR','伯班克','Burbank'],
+      ['PSP','棕榈泉','Palm Springs'],
+      ['SMF','萨克拉门托','Sacramento'],
+      ['FAT','弗雷斯诺','Fresno'],
+      ['RNO','里诺','Reno'],
+      ['LAS','拉斯维加斯','Las Vegas'],
+      ['PHX','凤凰城','Phoenix','菲尼克斯'],
+      ['SLC','盐湖城','Salt Lake City'],
+      ['GEG','Spokane'], ['BOI','Boise'], ['RDM','Bend / Redmond'], ['EUG','Eugene'],
+      ['MFR','Medford'], ['BLI','Bellingham'], ['PSC','Pasco'],
+      ['ANC','安克雷奇','Anchorage','阿拉斯加'],
+      ['HNL','檀香山','Honolulu','夏威夷,火奴鲁鲁'],
+      ['OGG','茂宜岛','Kahului / Maui','毛伊岛,maui'],
+      ['LIH','可爱岛','Lihue / Kauai','kauai'],
+      ['KOA','科纳','Kona','大岛'],
+      ['ITO','希洛','Hilo'],
+      ['HKG','香港','Hong Kong','hongkong'],
+      ['TYO','东京 全部机场','Tokyo · all airports','东京,tokyo'],
+      ['HND','东京羽田','Tokyo Haneda','羽田,haneda'],
+      ['NRT','东京成田','Tokyo Narita','成田,narita'],
+      ['TPE','台北','Taipei','台北桃园,桃园'],
+      ['ICN','首尔仁川','Seoul Incheon','首尔,仁川,seoul'],
+      ['PVG','上海浦东','Shanghai Pudong','上海,浦东,shanghai'],
+      ['PEK','北京首都','Beijing Capital','北京,首都,beijing'],
+      ['CAN','广州','Guangzhou','白云'],
+      ['SZX','深圳','Shenzhen','宝安'],
+      ['MAD','马德里','Madrid'],
+      ['HEL','赫尔辛基','Helsinki'],
+      ['DUB','都柏林','Dublin'],
+      ['CDG','巴黎 CDG','Paris CDG','巴黎,戴高乐,paris'],
+      ['LHR','伦敦希思罗','London Heathrow','伦敦,希思罗,london'],
+      ['FRA','法兰克福','Frankfurt']
     ];
-    const NAME_OF = Object.fromEntries(AIRPORTS);
-    const AIRPORT_EN = {
-      NYC: 'New York · all airports', CHI: 'Chicago · all airports', HKG: 'Hong Kong',
-      TYO: 'Tokyo · all airports', HND: 'Tokyo Haneda', NRT: 'Tokyo Narita', TPE: 'Taipei',
-      ICN: 'Seoul Incheon', PVG: 'Shanghai Pudong', PEK: 'Beijing Capital', CAN: 'Guangzhou', SZX: 'Shenzhen'
-    };
+    const NAME_OF = Object.fromEntries(AIRPORTS.map(([code, zh]) => [code, zh]));
+    const AIRPORT_EN = Object.fromEntries(AIRPORTS.map(([code, zh, en]) => [code, en || zh]));
+    const AIRPORT_LOOKUP = new Map();
+    AIRPORTS.forEach(([code, zh, en, aliases]) => {
+      [zh, en || zh, ...(aliases ? aliases.split(',') : [])].forEach(term => {
+        const k = (term || '').trim().toLowerCase();
+        if (k && !AIRPORT_LOOKUP.has(k)) AIRPORT_LOOKUP.set(k, code);
+      });
+    });
 
     /* ═══ 现金刷段数据 ═══ */
 
@@ -1021,13 +1068,27 @@
       ]
     };
 
-    const AWARD_MONTHS = [
-      { label: '26年9月 · 返美', value: '2026-09-01' },
-      { label: '26年12月 · 回国', value: '2026-12-01' },
-      { label: '27年1月 · 返美', value: '2027-01-01' },
-      { label: '27年6月 · 回国', value: '2027-06-01' },
-      { label: '27年9月 · 返美', value: '2027-09-01' }
-    ];
+    function buildAwardMonthPresets(baseToday = todayISO()) {
+      const presets = [];
+      for (let i = 0; i < 12; i++) {
+        const value = addMonths(baseToday, i);
+        const yr2 = value.slice(2, 4), yr4 = value.slice(0, 4), mon = Number(value.slice(5, 7));
+        if (mon === 1) presets.push({ value, dir: 'in', zh: `${yr2}年1月 · 返美`, en: `Jan ${yr4} · Return to US` });
+        else if (mon === 6) presets.push({ value, dir: 'out', zh: `${yr2}年6月 · 回国`, en: `Jun ${yr4} · To China` });
+        else if (mon === 9) presets.push({ value, dir: 'in', zh: `${yr2}年9月 · 返美`, en: `Sep ${yr4} · Return to US` });
+        else if (mon === 12) presets.push({ value, dir: 'out', zh: `${yr2}年12月 · 回国`, en: `Dec ${yr4} · To China` });
+      }
+      const far = addMonths(baseToday, 11);
+      if (!presets.some(p => p.value === far)) {
+        const dt = new Date(`${far}T12:00:00`);
+        presets.push({
+          value: far, dir: '',
+          zh: `${far.slice(2, 4)}年${Number(far.slice(5, 7))}月 · 远期`,
+          en: `${dt.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })} · Far-out`
+        });
+      }
+      return presets;
+    }
 
     const PARTNER_MAP = [
       ['HKG','Cathay Pacific'], ['TYO / HND / NRT','Japan Airlines'], ['TPE','Starlux'], ['ICN','Korean Air'],
@@ -1064,6 +1125,7 @@
     let trackerDraftPlan = null;
     let trackerDirty = false;
     let trackerGoal = 8;
+    let trackerWindowStart = null;
     let trackerStorageBlocked = false;
     let trackerNotice = ''; // Stable code, translated at render time.
     let staticCopies = [];
@@ -1099,12 +1161,13 @@
     function renderAirportList() {
       const list = el('airportList');
       list.replaceChildren();
-      AIRPORTS.forEach(([code]) => {
-        const name = airportName(code);
+      AIRPORTS.forEach(([code, zh, en]) => {
+        const enName = en || zh;
+        const label = language === 'en' ? enName : (zh === enName ? zh : `${zh} · ${enName}`);
         const option = document.createElement('option');
         option.value = code;
-        option.label = name;
-        option.textContent = name; // Chrome reads label; Firefox / Safari read text.
+        option.label = label;
+        option.textContent = label; // Chrome reads label; Firefox / Safari read text.
         list.appendChild(option);
       });
     }
@@ -1116,21 +1179,23 @@
       staticCopies.forEach(copy => {
         if (copy.node.isConnected) copy.node.nodeValue = language === 'en' ? copy.en : copy.zh;
       });
-      Object.entries(PLACEHOLDER_COPY).forEach(([id, copy]) => { el(id).placeholder = msg(copy.zh, copy.en); });
       document.querySelectorAll('[data-lang-set]').forEach(button =>
         button.setAttribute('aria-pressed', String(button.dataset.langSet === language)));
       const ariaCopies = [
         ['.language-row', '语言', 'Language'], ['.theme-row', '主题', 'Theme'],
         ['.mode-row', '搜索类型', 'Search type'],
         ['#mode-cash .tabs', '现金刷段搜索方式', 'Cash-segment search views'],
-        ['#mode-award .tabs', '里程票搜索方式', 'Award-search views']
+        ['#mode-award .tabs', '里程票搜索方式', 'Award-search views'],
+        ['[data-month-step="-1"]', '上个月', 'Previous month'],
+        ['[data-month-step="1"]', '下个月', 'Next month']
       ];
-      ariaCopies.forEach(([selector, zh, en]) => document.querySelector(selector).setAttribute('aria-label', msg(zh, en)));
+      ariaCopies.forEach(([selector, zh, en]) => document.querySelector(selector)?.setAttribute('aria-label', msg(zh, en)));
       renderAirportList();
       if (!rerender) return;
       clearTimeout(toastTimer);
       el('toast').classList.remove('show');
       el('toast').textContent = '';
+      markAllPanelsDirty();
       renderTrackerShell();
       renderPresets();
       renderTips();
@@ -1146,15 +1211,33 @@
     function todayISO() { return isoDate(new Date()); }
     // 清空或粘贴出来的乱值一律回落到今天，不会生成 OD= 为空的链接
     function safeDate(v) { return ISO.test(v || '') ? v : todayISO(); }
+    function clampToday(v) { const s = safeDate(v); return s < todayISO() ? todayISO() : s; }
     function dateOf(id) { return safeDate(el(id).value); }
     function addDays(v, n) { const d = new Date(`${safeDate(v)}T12:00:00`); d.setDate(d.getDate() + n); return isoDate(d); }
     function addMonths(v, n) { const d = new Date(`${safeDate(v).slice(0, 7)}-01T12:00:00`); d.setMonth(d.getMonth() + n); return isoDate(d); }
     function shortDate(v) { return safeDate(v).slice(5).replace('-', '/'); }
     function monthLabel(v) { return safeDate(v).slice(0, 7); }
-    // 里程票按月搜：本月取今天，未来月份取 1 号，绝不送出过去的日期
+    // 按月搜时：本月取今天，未来月份取 1 号，绝不送出过去的日期
     function monthStart(v) { const first = `${safeDate(v).slice(0, 7)}-01`; return first < todayISO() ? todayISO() : first; }
     function normalizeCode(v) { return (v || '').trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3); }
-    function codeOf(id) { return normalizeCode(el(id).value); }
+    function resolveAirportCode(raw) {
+      const trimmed = (raw || '').trim();
+      if (!trimmed) return '';
+      if (/^[a-zA-Z]{3}$/.test(trimmed)) return trimmed.toUpperCase();
+      const hit = AIRPORT_LOOKUP.get(trimmed.toLowerCase());
+      if (hit) return hit;
+      const prefix = trimmed.match(/^([a-zA-Z]{3})\s*[·\-–—(（/]/);
+      if (prefix) return prefix[1].toUpperCase();
+      if (/^[a-zA-Z]{1,2}$/.test(trimmed)) return trimmed.toUpperCase();
+      return '';
+    }
+    function codeOf(id) { return resolveAirportCode(el(id).value); }
+    function snapAirportInput(input) {
+      const resolved = resolveAirportCode(input.value);
+      const next = resolved || normalizeCode(input.value);
+      if (input.value !== next) input.value = next;
+      return next;
+    }
     function escapeHTML(value) {
       return String(value ?? '').replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]);
     }
@@ -1163,7 +1246,7 @@
 
     function cashUrl(o, d, date) {
       const flexible = el('searchMode').value === 'flexible';
-      const safe = safeDate(date);
+      const safe = clampToday(date);
       const p = new URLSearchParams({
         O: o.toUpperCase(), D: d.toUpperCase(), OD: safe,
         A: el('pax').value || '1', RT: 'false', locale: 'en-us', FareType: 'Main'
@@ -1179,15 +1262,23 @@
     }
 
     function awardUrl(o, d, date) {
+      const flexible = el('awSearchMode').value === 'flexible';
       const p = new URLSearchParams({
-        O: o.toUpperCase(), D: d.toUpperCase(), OD: monthStart(date),
-        A: el('awPax').value || '1', RT: 'false', RequestType: 'Calendar',
-        ShoppingMethod: 'onlineaward', int: 'flightresultsmicrosite:viewby-calendar', locale: 'en-us'
+        O: o.toUpperCase(), D: d.toUpperCase(),
+        OD: flexible ? monthStart(date) : clampToday(date),
+        A: el('awPax').value || '1', RT: 'false',
+        ShoppingMethod: 'onlineaward', locale: 'en-us'
       });
-      // 舱位值带空格，URLSearchParams 序列化成 "+"，正是 Alaska 期望的写法
-      const cabin = el('awCabin').value;
-      if (cabin) p.set('FareType', cabin);
-      return `${CALENDAR_BASE}?${p.toString()}`;
+      if (flexible) {
+        p.set('RequestType', 'Calendar');
+        p.set('int', 'flightresultsmicrosite:viewby-calendar');
+        // 舱位值带空格，URLSearchParams 序列化成 "+"，正是 Alaska 期望的写法
+        const cabin = el('awCabin').value;
+        if (cabin) p.set('FareType', cabin);
+      } else {
+        p.set('DD', '');
+      }
+      return `${flexible ? CALENDAR_BASE : RESULTS_BASE}?${p.toString()}`;
     }
 
     function buildUrl(o, d, date) { return mode === 'award' ? awardUrl(o, d, date) : cashUrl(o, d, date); }
@@ -1200,9 +1291,13 @@
       if (Array.isArray(raw)) seen = new Set(raw);
     } catch (_) {}
     function saveSeen() { try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seen])); } catch (_) {} }
-    // 只按模式 + 航线 + 日期做 key，改人数或舱位不会把标记冲掉
+    function isFlexibleMode() {
+      return (mode === 'award' ? el('awSearchMode').value : el('searchMode').value) === 'flexible';
+    }
+    // 整月日历按 YYYY-MM 去重，指定日期按 YYYY-MM-DD 去重；改人数或舱位不会冲掉标记
     function seenKey(o, d, date) {
-      const stamp = mode === 'award' ? safeDate(date).slice(0, 7) : safeDate(date);
+      const clamped = clampToday(date);
+      const stamp = isFlexibleMode() ? clamped.slice(0, 7) : clamped;
       return `${mode}:${o}>${d}@${stamp}`;
     }
 
@@ -1210,21 +1305,20 @@
     function activePanel() { return activeBlock().querySelector('.tab-panel:not([hidden])'); }
 
     function refreshSeen() {
-      const links = activeBlock().querySelectorAll('a[data-seen-key]');
-      let hit = 0;
-      links.forEach(a => {
-        const on = seen.has(a.dataset.seenKey);
-        if (on) hit++;
-        a.classList.toggle('seen', on);
-      });
-      el(mode === 'award' ? 'awSeenCount' : 'cashSeenCount').textContent = msg(
-        `已看过 ${hit} / ${links.length}`,
-        `Opened ${hit} / ${links.length}`
-      );
-
       const panel = activePanel();
-      const left = panel ? [...panel.querySelectorAll('a[href][data-seen-key]')].filter(a => !seen.has(a.dataset.seenKey)).length : 0;
+      const links = panel ? [...panel.querySelectorAll('a[data-seen-key]')] : [];
+      links.forEach(a => a.classList.toggle('seen', seen.has(a.dataset.seenKey)));
+
+      const liveLinks = links.filter(a => a.hasAttribute('href'));
+      const uniqueKeys = [...new Set(liveLinks.map(a => a.dataset.seenKey))];
+      const hit = uniqueKeys.filter(k => seen.has(k)).length;
+      const left = uniqueKeys.length - hit;
+      el(mode === 'award' ? 'awSeenCount' : 'cashSeenCount').textContent = uniqueKeys.length
+        ? msg(`本页已看 ${hit} / ${uniqueKeys.length}`, `Opened ${hit} / ${uniqueKeys.length}`)
+        : '';
+
       activeBlock().querySelectorAll('[data-open-next]').forEach(b => {
+        b.hidden = !uniqueKeys.length;
         b.textContent = left
           ? msg(`打开下一条未看 · 剩 ${left}`, `Open next unseen · ${left} left`)
           : msg('本页都看过了', 'All opened on this page');
@@ -1257,7 +1351,7 @@
       return a;
     }
 
-    /* ---------- 存档 ---------- */
+    /* ---------- 存档与分享 ---------- */
 
     function prefs() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (_) { return {}; } }
     function activeTabOf(blockId) { const t = el(blockId).querySelector('.tab.active'); return t ? t.dataset.tab : null; }
@@ -1268,22 +1362,63 @@
           theme: document.documentElement.dataset.theme || 'auto',
           date1: el('date1').value, date2: el('date2').value,
           pax: el('pax').value, searchMode: el('searchMode').value,
-          origin: el('origin').value, destination: el('destination').value,
-          legOrigin: el('legOrigin').value, legDest: el('legDest').value,
+          origin: codeOf('origin') || el('origin').value, destination: codeOf('destination') || el('destination').value,
+          legOrigin: codeOf('legOrigin') || el('legOrigin').value, legDest: codeOf('legDest') || el('legDest').value,
           trackerSort: el('trackerSort')?.value || 'effective', trackerFilter: el('trackerFilter')?.value || 'all',
           awMonth: el('awMonth').value, awCabin: el('awCabin').value, awPax: el('awPax').value,
-          awOrigin: el('awOrigin').value, awDest: el('awDest').value,
+          awSearchMode: el('awSearchMode').value,
+          awOrigin: codeOf('awOrigin') || el('awOrigin').value, awDest: codeOf('awDest') || el('awDest').value,
           cashTab: activeTabOf('mode-cash'), awardTab: activeTabOf('mode-award')
         }));
       } catch (_) {}
     }
 
+    function buildShareUrl() {
+      const url = new URL(location.href);
+      url.search = '';
+      url.hash = '';
+      const p = url.searchParams;
+      p.set('mode', mode);
+      if (language === 'en') p.set('lang', 'en');
+      if (mode === 'cash') {
+        const tab = activeTabOf('mode-cash') || 'custom';
+        p.set('tab', tab);
+        p.set('d1', dateOf('date1'));
+        if (tab === 'two' || tab === 'hawaii') p.set('d2', dateOf('date2'));
+        if (el('pax').value !== '1') p.set('pax', el('pax').value);
+        if (el('searchMode').value !== 'flexible') p.set('sm', el('searchMode').value);
+        if (tab === 'two') {
+          const lo = codeOf('legOrigin'), ld = codeOf('legDest');
+          if (lo.length === 3) p.set('lo', lo);
+          if (ld.length === 3) p.set('ld', ld);
+        } else {
+          const o = codeOf('origin'), d = codeOf('destination');
+          if (o.length === 3) p.set('o', o);
+          if (d.length === 3) p.set('d', d);
+        }
+      } else {
+        const tab = activeTabOf('mode-award') || 'awcustom';
+        p.set('tab', tab);
+        p.set('m', dateOf('awMonth'));
+        p.set('dir', direction);
+        if (el('awCabin').value) p.set('cabin', el('awCabin').value);
+        if (el('awPax').value !== '1') p.set('pax', el('awPax').value);
+        if (el('awSearchMode').value !== 'flexible') p.set('sm', el('awSearchMode').value);
+        if (tab === 'awcustom') {
+          const o = codeOf('awOrigin'), d = codeOf('awDest');
+          if (o.length === 3) p.set('o', o);
+          if (d.length === 3) p.set('d', d);
+        }
+      }
+      return url.toString();
+    }
+
     /* ---------- 最近搜过 ---------- */
 
     function pushRecent(o, d) {
-      if (o.length !== 3 || d.length !== 3) return;
+      if (o.length !== 3 || d.length !== 3 || o === d) return;
       const pair = `${o}>${d}`;
-      recents[mode] = [pair, ...(recents[mode] || []).filter(x => x !== pair)].slice(0, 6);
+      recents[mode] = [pair, ...(Array.isArray(recents[mode]) ? recents[mode] : []).filter(x => x !== pair)].slice(0, 6);
       renderRecents();
       save();
     }
@@ -1292,14 +1427,15 @@
       const box = el(mode === 'award' ? 'recentAward' : 'recentCash');
       if (!box) return;
       box.querySelectorAll('.pill').forEach(b => b.remove());
-      const list = recents[mode] || [];
+      const list = Array.isArray(recents[mode]) ? recents[mode] : [];
       box.hidden = !list.length;
       list.forEach(pair => {
-        const [o, d] = pair.split('>');
+        const [o, d] = String(pair).split('>');
+        if (!o || !d) return;
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'pill';
-        b.dataset.recent = pair;
+        b.dataset.recent = `${o}>${d}`;
         b.textContent = `${o} → ${d}`;
         box.appendChild(b);
       });
@@ -1319,13 +1455,14 @@
       el('date2').min = d1;
     }
 
-    function setGoState(goId, hintId, o, d, urlFn, exampleCode) {
+    function setGoState(goId, hintId, o, d, urlFn, exampleCode, seenDate) {
       const complete = o.length === 3 && d.length === 3;
       const same = complete && o === d;
       const go = el(goId);
       const hint = el(hintId);
       if (complete && !same) {
         go.href = urlFn();
+        go.dataset.seenKey = seenKey(o, d, seenDate);
         go.removeAttribute('aria-disabled');
         const from = NAME_OF[o] ? `${o} · ${airportName(o)}` : o;
         const to = NAME_OF[d] ? `${d} · ${airportName(d)}` : d;
@@ -1333,19 +1470,20 @@
         hint.classList.remove('warn');
       } else {
         go.removeAttribute('href');
+        delete go.dataset.seenKey;
+        go.classList.remove('seen');
         go.setAttribute('aria-disabled', 'true');
         hint.textContent = same
           ? msg('出发和到达不能是同一个机场。', 'Origin and destination must be different.')
-          : (complete ? '' : msg(`机场代码要填满 3 个字母，例如 ${exampleCode}。`, `Enter a 3-letter airport code, such as ${exampleCode}.`));
+          : (complete ? '' : msg(`输入 3 字母代码或城市名，例如 ${exampleCode}。`, `Enter a 3-letter code or city name, such as ${exampleCode}.`));
         hint.classList.toggle('warn', same);
       }
+      if (goId === 'customGo') el('customTrack').disabled = !(complete && !same);
     }
 
     function updateCustom() {
       const o = codeOf('origin'), d = codeOf('destination');
-      el('origin').value = o;
-      el('destination').value = d;
-      setGoState('customGo', 'customHint', o, d, () => cashUrl(o, d, dateOf('date1')), 'SEA');
+      setGoState('customGo', 'customHint', o, d, () => cashUrl(o, d, dateOf('date1')), 'SEA', dateOf('date1'));
       renderDateStrip();
     }
 
@@ -1438,6 +1576,17 @@
       return globalThis.crypto?.randomUUID?.() || `plan-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
     }
     function clonePlan(plan) { return JSON.parse(JSON.stringify(plan)); }
+    function duplicatePlan(plan) {
+      const copy = clonePlan(plan);
+      copy.id = trackerId();
+      delete copy.createdAt;
+      delete copy.updatedAt;
+      copy.tickets.forEach(t => {
+        t.id = trackerId();
+        t.segments.forEach(s => { s.id = trackerId(); });
+      });
+      return copy;
+    }
     function trackerNumber(value) {
       if (value === '' || value === null || value === undefined) return null;
       const n = Number(value);
@@ -1448,6 +1597,13 @@
       const d = new Date(`${value}T12:00:00Z`);
       return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
     }
+    function challengeDeadline(start = trackerWindowStart) {
+      return start && validTrackerDate(start) ? addDays(start, 180) : null;
+    }
+    function isOutOfWindow(dateStr, start = trackerWindowStart) {
+      if (!start || !validTrackerDate(start) || !validTrackerDate(dateStr)) return false;
+      return dateStr < start || dateStr > addDays(start, 180);
+    }
     function newFlight(origin = '', destination = '', date = dateOf('date1')) {
       return { id: trackerId(), origin, destination, date, status: 'candidate', eligible: false };
     }
@@ -1456,6 +1612,16 @@
     }
     function newTrackerPlan() {
       return { id: trackerId(), tickets: [newTicket(codeOf('origin'), codeOf('destination'))], extras: 0, note: '' };
+    }
+    function syncCleanTrackerDraft() {
+      if (trackerDirty || trackerEditingId || !trackerDraftPlan) return;
+      if (trackerDraftPlan.tickets.length !== 1 || trackerDraftPlan.tickets[0].segments.length !== 1) return;
+      const seg = trackerDraftPlan.tickets[0].segments[0];
+      seg.origin = codeOf('origin');
+      seg.destination = codeOf('destination');
+      seg.date = dateOf('date1');
+      if (el('trackerTickets') && activePanel()?.id === 'panel-tracker') renderTicketEditors();
+      else dirtyPanels.add('panel-tracker');
     }
     function formatMoney(value) {
       if (!Number.isFinite(value)) return '—';
@@ -1478,14 +1644,16 @@
       const airfare = missingPrices ? null : knownFare;
       const extras = trackerNumber(plan.extras) || 0;
       const total = airfare === null ? null : airfare + extras;
-      const eligible = flights.filter(s => s.eligible).length;
+      const inWindow = s => !isOutOfWindow(s.date);
+      const eligible = flights.filter(s => s.eligible && inWindow(s)).length;
+      const outOfWindow = flights.filter(s => !inWindow(s)).length;
       return {
-        segments: flights.length, eligible, airfare, knownFare, missingPrices, extras, total,
+        segments: flights.length, eligible, outOfWindow, airfare, knownFare, missingPrices, extras, total,
         farePerSegment: airfare === null ? null : airfare / flights.length,
         effectivePerSegment: total === null ? null : total / flights.length,
         qualifyingPerSegment: total === null || !eligible ? null : total / eligible,
-        booked: flights.filter(s => s.eligible && s.status === 'booked').length,
-        flown: flights.filter(s => s.eligible && s.status === 'flown').length
+        booked: flights.filter(s => s.eligible && inWindow(s) && s.status === 'booked').length,
+        flown: flights.filter(s => s.eligible && inWindow(s) && s.status === 'flown').length
       };
     }
 
@@ -1549,15 +1717,20 @@
       if (new Set(plans.map(p => p.id)).size !== plans.length) throw new Error('Duplicate plan IDs');
       const goal = legacy ? trackerGoal : Number(payload.goal);
       if (!Number.isInteger(goal) || goal < 1 || goal > 1000) throw new Error('Invalid goal');
-      return { version: 2, goal, plans };
+      const challengeStart = legacy || !payload.challengeStart ? null : payload.challengeStart;
+      if (challengeStart !== null && !validTrackerDate(challengeStart)) throw new Error('Invalid challenge start date');
+      return { version: 2, goal, challengeStart, plans };
     }
-    function trackerPayload(plans = trackerPlans, goal = trackerGoal) { return { version: 2, goal, plans }; }
+    function trackerPayload(plans = trackerPlans, goal = trackerGoal, challengeStart = trackerWindowStart) {
+      return { version: 2, goal, ...(challengeStart ? { challengeStart } : {}), plans };
+    }
     function loadTrackerPlans() {
       try {
         const current = localStorage.getItem(TRACKER_KEY);
         if (current !== null) {
           const data = parseTrackerPayload(JSON.parse(current));
           trackerGoal = data.goal;
+          trackerWindowStart = data.challengeStart;
           return data.plans;
         }
         const legacy = localStorage.getItem(TRACKER_LEGACY_KEY);
@@ -1573,16 +1746,19 @@
         return [];
       }
     }
-    function persistTracker(plans, goal = trackerGoal) {
+    function persistTracker(plans, goal = trackerGoal, challengeStart = trackerWindowStart) {
       if (trackerStorageBlocked) { showToast(msg('数据读取异常，已暂停写入，请先备份原始数据。', 'Data could not be read. Writes are paused; back up raw data first.')); return false; }
       try {
         // Validate everything before either write. Failure leaves the visible state unchanged.
-        const data = parseTrackerPayload(trackerPayload(plans, goal));
+        const data = parseTrackerPayload(trackerPayload(plans, goal, challengeStart));
         const previous = localStorage.getItem(TRACKER_KEY);
         if (previous !== null) localStorage.setItem(TRACKER_BACKUP_KEY, previous);
         localStorage.setItem(TRACKER_KEY, JSON.stringify(data));
         trackerPlans = data.plans;
         trackerGoal = data.goal;
+        trackerWindowStart = data.challengeStart;
+        el('trackerTabCount').textContent = String(trackerPlans.length);
+        el('trackerTabCount').hidden = !trackerPlans.length;
         return true;
       } catch (_) {
         showToast(msg('未保存：浏览器存储不可用、空间不足或数据无效。请先导出 JSON 备份。', 'Not saved: storage is unavailable/full or data is invalid. Export a JSON backup first.'));
@@ -1601,8 +1777,15 @@
         </div>
         <input type="file" id="trackerImportFile" accept=".json,.csv,application/json,text/csv" hidden>
         <div class="tracker-banner" id="trackerNotice" role="status" hidden></div>
-        <div class="tracker-toolbar"><label class="control-group tracker-goal" for="trackerGoal">${msg('目标航段', 'Segment goal')} <input id="trackerGoal" type="number" min="1" max="1000" step="1" value="${trackerGoal}"></label>
-          <div class="pill-row"><button class="pill" type="button" data-tracker-goal="4">4</button><button class="pill" type="button" data-tracker-goal="8">8</button><button class="pill" type="button" data-tracker-goal="20">20</button></div>
+        <div class="tracker-toolbar">
+          <div class="filters">
+            <label class="control-group tracker-goal" for="trackerGoal">${msg('目标航段', 'Segment goal')} <input id="trackerGoal" type="number" min="1" max="1000" step="1" value="${trackerGoal}"></label>
+            <div class="pill-row"><button class="pill" type="button" data-tracker-goal="4">4</button><button class="pill" type="button" data-tracker-goal="8">8</button><button class="pill" type="button" data-tracker-goal="20">20</button></div>
+            <div class="tracker-window"><label for="trackerWindowStart">${msg('挑战开始日（可选，算 180 天）', 'Challenge start (optional, 180d)')}</label>
+              <input id="trackerWindowStart" type="date" value="${escapeHTML(trackerWindowStart || '')}">
+              <span id="trackerWindowNote"></span>
+              <button class="pill link-ish" id="trackerWindowClear" type="button" hidden>${msg('清除', 'Clear')}</button></div>
+          </div>
           <button class="pill link-ish" id="trackerUndo" type="button">${msg('恢复上次修改前', 'Restore previous revision')}</button></div>
         <div class="tracker-summary" id="trackerSummary" aria-live="polite"></div>
         <form class="group tracker-form" id="trackerForm" novalidate>
@@ -1618,7 +1801,7 @@
         <div class="tracker-toolbar"><div class="filters"><label for="trackerFilter">${msg('显示', 'Show')}</label><select id="trackerFilter">${option('all','全部状态','All statuses')}${option('candidate','含候选航段','Contains candidates')}${option('booked','含已购待飞航段','Contains booked flights')}${option('flown','含已飞航段','Contains flown flights')}</select>
         <label for="trackerSort">${msg('排序', 'Sort')}</label><select id="trackerSort">${option('effective','全成本 / 实际段最低','Lowest all-in / actual segment')}${option('fare','票价 / 实际段最低','Lowest airfare / actual segment')}${option('total','总成本最低','Lowest total')}${option('newest','最近更新','Recently updated')}${option('status','状态','Status')}</select></div><span class="section-note" id="trackerListCount"></span></div>
         <div id="trackerRows" class="stack"></div><div id="trackerEmpty" class="tracker-empty"></div>
-        <p class="section-note">${msg('JSON 用于完整恢复；CSV 用于分析。导入支持 JSON 和旧版两张票 CSV，新版 CSV 不作为恢复备份。数据只在当前浏览器，未上传到 GitHub。', 'JSON is a full restore backup; CSV is for analysis. Import accepts JSON and legacy two-ticket CSV, not the new analysis CSV. Data stays in this browser and is not uploaded to GitHub.')}</p>`;
+        <p class="section-note">${msg('JSON 用于完整备份（含目标与挑战窗口）；CSV 用于表格分析，也支持导入恢复方案。数据只在当前浏览器，未上传到 GitHub。', 'JSON is the full backup (including goal and challenge window); CSV is for spreadsheet analysis and can also restore plans. Data stays in this browser and is not uploaded to GitHub.')}</p>`;
       el('trackerFilter').value = filter;
       el('trackerSort').value = sort;
       if (!trackerDraftPlan) trackerDraftPlan = newTrackerPlan();
@@ -1626,6 +1809,7 @@
       renderTracker();
     }
     function renderTicketEditors() {
+      if (!el('trackerTickets')) return;
       const plan = trackerDraftPlan;
       const field = (id, label, attrs) => `<div class="form-field"><label for="${id}">${label}</label><input id="${id}" ${attrs}></div>`;
       el('trackerTickets').innerHTML = plan.tickets.map((ticket, ti) => `
@@ -1637,8 +1821,8 @@
             const base = `flight-${ti}-${si}`;
             const attrs = `data-ticket="${ti}" data-flight="${si}"`;
             return `<div class="flight-editor"><span class="check-n">${si + 1}</span>
-              ${field(`${base}-origin`, msg('出发', 'From'), `${attrs} data-flight-field="origin" class="code" type="text" maxlength="3" list="airportList" autocomplete="off" value="${escapeHTML(s.origin)}" placeholder="${msg('机场', 'IATA')}"`)}
-              ${field(`${base}-destination`, msg('到达', 'To'), `${attrs} data-flight-field="destination" class="code" type="text" maxlength="3" list="airportList" autocomplete="off" value="${escapeHTML(s.destination)}" placeholder="${msg('机场', 'IATA')}"`)}
+              ${field(`${base}-origin`, msg('出发', 'From'), `${attrs} data-flight-field="origin" class="code" type="text" maxlength="30" list="airportList" autocomplete="off" value="${escapeHTML(s.origin)}" placeholder="${msg('机场 / 城市', 'IATA / city')}"`)}
+              ${field(`${base}-destination`, msg('到达', 'To'), `${attrs} data-flight-field="destination" class="code" type="text" maxlength="30" list="airportList" autocomplete="off" value="${escapeHTML(s.destination)}" placeholder="${msg('机场 / 城市', 'IATA / city')}"`)}
               <div class="form-field flight-date"><label for="${base}-date">${msg('当地出发日期', 'Local departure date')}</label><input id="${base}-date" ${attrs} data-flight-field="date" type="date" value="${escapeHTML(s.date)}"></div>
               <div class="form-field"><label for="${base}-status">${msg('这一段状态', 'Flight status')}</label><select id="${base}-status" ${attrs} data-flight-field="status">${Object.keys(TRACKER_STATUS).map(k => `<option value="${k}"${s.status === k ? ' selected' : ''}>${statusText(k)}</option>`).join('')}</select></div>
               <label class="inline-check flight-check" for="${base}-eligible"><input id="${base}-eligible" ${attrs} data-flight-field="eligible" type="checkbox"${s.eligible ? ' checked' : ''}>${msg('已核对这一段 Main / 挑战资格', 'Main / challenge eligibility verified for this flight')}</label>
@@ -1661,7 +1845,7 @@
           const s = t.segments[si];
           for (const name of ['origin', 'destination']) {
             const endpoint = (si === 0 && name === 'origin') || (si === t.segments.length - 1 && name === 'destination');
-            if (!/^[A-Z]{3}$/.test(s[name]) && !(t.legacyUnresolved && !endpoint && s[name] === '')) return { id: `flight-${ti}-${si}-${name}`, message: msg('请补齐 3 字母机场代码。', 'Complete the 3-letter airport code.') };
+            if (!/^[A-Z]{3}$/.test(s[name]) && !(t.legacyUnresolved && !endpoint && s[name] === '')) return { id: `flight-${ti}-${si}-${name}`, message: msg('请补齐 3 字母机场代码（可输入城市名选择）。', 'Complete the 3-letter airport code (or type a city name).') };
           }
           if (s.origin && s.origin === s.destination) return { id: `flight-${ti}-${si}-destination`, message: msg('同一航段的出发和到达不能相同。', 'A flight must have different origin and destination airports.') };
           if (!validTrackerDate(s.date)) return { id: `flight-${ti}-${si}-date`, message: msg('请选择有效出发日期。', 'Choose a valid departure date.') };
@@ -1680,18 +1864,22 @@
         const first = t.segments[0], last = t.segments.at(-1);
         if (/^[A-Z]{3}$/.test(first.origin) && /^[A-Z]{3}$/.test(last.destination) && first.origin !== last.destination && validTrackerDate(first.date)) {
           a.href = cashUrl(first.origin, last.destination, first.date);
-          a.dataset.seenKey = `cash:${first.origin}>${last.destination}@${first.date}`;
           a.removeAttribute('aria-disabled');
-          a.title = msg('搜索整张票的起点到终点；实际中转须在结果中核对。', 'Search the full ticket endpoints; verify the actual connection in the results.');
-        } else { a.removeAttribute('href'); a.removeAttribute('data-seen-key'); a.setAttribute('aria-disabled', 'true'); }
+          a.title = first.date < todayISO()
+            ? msg('原日期已过，将按今天打开搜索；实际中转须在结果中核对。', 'Saved date has passed; opens from today. Verify the actual connection in results.')
+            : msg('搜索整张票的起点到终点；实际中转须在结果中核对。', 'Search the full ticket endpoints; verify the actual connection in the results.');
+        } else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
       });
       const issue = trackerFormIssue(plan), calc = trackerCalc(plan);
-      el('trackerPreview').classList.toggle('warn', Boolean(issue));
+      const windowWarn = !issue && calc.outOfWindow
+        ? msg(` · 注意：${calc.outOfWindow} 段超出 180 天挑战窗口`, ` · Note: ${calc.outOfWindow} flight${calc.outOfWindow === 1 ? '' : 's'} outside 180d window`)
+        : '';
+      el('trackerPreview').classList.toggle('warn', Boolean(issue || calc.outOfWindow));
       el('trackerPreview').textContent = issue ? issue.message :
         msg(`${plan.tickets.length} 张票 · ${calc.segments} 个实际航段 · `, `${plan.tickets.length} ticket${plan.tickets.length === 1 ? '' : 's'} · ${calc.segments} actual segment${calc.segments === 1 ? '' : 's'} · `) +
         (calc.total === null
           ? msg(`已填票价 ${formatMoney(calc.knownFare)}，另有 ${calc.missingPrices} 张待补；暂不计算每段成本。`, `Entered airfare ${formatMoney(calc.knownFare)}; ${calc.missingPrices} fare${calc.missingPrices === 1 ? '' : 's'} pending. Per-segment cost is not calculated yet.`)
-          : msg(`票价 ${formatMoney(calc.airfare)} · 全成本 ${formatMoney(calc.total)} · ${formatMoney(calc.effectivePerSegment)} / 实际段`, `Airfare ${formatMoney(calc.airfare)} · all-in ${formatMoney(calc.total)} · ${formatMoney(calc.effectivePerSegment)} / actual segment`));
+          : msg(`票价 ${formatMoney(calc.airfare)} · 全成本 ${formatMoney(calc.total)} · ${formatMoney(calc.effectivePerSegment)} / 实际段`, `Airfare ${formatMoney(calc.airfare)} · all-in ${formatMoney(calc.total)} · ${formatMoney(calc.effectivePerSegment)} / actual segment`)) + windowWarn;
     }
     function resetTrackerForm() {
       trackerEditingId = null;
@@ -1701,6 +1889,12 @@
     }
     function canDiscardTrackerDraft() {
       return !trackerDirty || window.confirm(msg('放弃当前未保存的修改吗？已保存的记录不会被删除。', 'Discard unsaved changes? Saved records will not be deleted.'));
+    }
+    function prefillSingleTracker(origin, destination, date) {
+      trackerEditingId = null;
+      trackerDraftPlan = { id: trackerId(), tickets: [newTicket(origin, destination, date)], extras: 0, note: '' };
+      trackerDirty = true;
+      renderTicketEditors();
     }
     function prefillTracker(origin, stop, destination) {
       trackerEditingId = null;
@@ -1732,6 +1926,7 @@
     function renderTrackerSummary() {
       const all = trackerPlans.map(p => trackerCalc(p));
       const flown = all.reduce((n, c) => n + c.flown, 0), booked = all.reduce((n, c) => n + c.booked, 0);
+      const outWindowTotal = all.reduce((n, c) => n + c.outOfWindow, 0);
       const costs = all.map(c => c.effectivePerSegment).filter(Number.isFinite);
       const cheapest = costs.length ? Math.min(...costs) : null;
       let enteredCost = 0, missingPurchased = 0;
@@ -1742,6 +1937,10 @@
       });
       const metric = (value, label) => `<div class="tracker-metric"><span class="value">${value}</span><span class="label">${label}</span></div>`;
       const percent = Math.min(100, flown / trackerGoal * 100);
+      const deadline = challengeDeadline();
+      const windowExtra = deadline
+        ? msg(`当前挑战窗口 ${trackerWindowStart} 至 ${deadline}${outWindowTotal ? `（另有 ${outWindowTotal} 段因超出窗口未计入）` : ''}。`, `Active 180d window: ${trackerWindowStart} to ${deadline}${outWindowTotal ? ` (${outWindowTotal} out-of-window segment${outWindowTotal === 1 ? '' : 's'} excluded)` : ''}. `)
+        : '';
       el('trackerSummary').innerHTML =
         metric(trackerPlans.length, msg('已存方案', 'Saved plans')) +
         metric(booked, msg('合资格已购待飞', 'Eligible booked, not flown')) +
@@ -1750,18 +1949,23 @@
         metric(formatMoney(enteredCost), msg(`已购 / 已飞已填成本${missingPurchased ? `（${missingPurchased} 张票价待补）` : ''}`, `Entered booked / flown cost${missingPurchased ? ` (${missingPurchased} fares pending)` : ''}`)) +
         `<div class="tracker-metric tracker-progress-card"><div class="tracker-progress-head"><span>${msg('实际完成进度（以账户入账为准）', 'Completed progress (confirm account credit)')}</span><b>${flown} / ${trackerGoal} ${msg('段', 'segments')}${flown >= trackerGoal ? msg(' · 已飞达到目标', ' · flown goal reached') : ''}</b></div>
         <div class="tracker-progress" role="progressbar" aria-label="${msg('已飞目标进度', 'Flown goal progress')}" aria-valuemin="0" aria-valuemax="${trackerGoal}" aria-valuenow="${Math.min(flown, trackerGoal)}"><span style="width:${percent}%"></span></div>
-        <p class="section-note" style="margin-top:8px">${msg(`已购待飞全部完成后预计 ${flown + booked} / ${trackerGoal} 段。候选和未核对资格的航段不计入；此处不是官方会籍认证。`, `After all eligible booked flights: projected ${flown + booked} / ${trackerGoal} segments. Candidates and unverified flights are excluded. This is not official status certification.`)}</p></div>`;
+        <p class="section-note" style="margin-top:8px">${windowExtra}${msg(`已购待飞全部完成后预计 ${flown + booked} / ${trackerGoal} 段。候选和未核对资格的航段不计入；此处不是官方会籍认证。`, `After all eligible booked flights: projected ${flown + booked} / ${trackerGoal} segments. Candidates and unverified flights are excluded. This is not official status certification.`)}</p></div>`;
     }
     function renderTracker() {
-      if (!el('trackerRows')) return;
-      renderTrackerSummary();
       el('trackerTabCount').textContent = String(trackerPlans.length);
       el('trackerTabCount').hidden = !trackerPlans.length;
+      if (!el('trackerRows')) return;
+      renderTrackerSummary();
       el('trackerExport').disabled = !trackerPlans.length;
       el('trackerSave').disabled = trackerStorageBlocked;
       el('trackerImport').disabled = trackerStorageBlocked;
       el('trackerGoal').disabled = trackerStorageBlocked;
       el('trackerGoal').value = trackerGoal;
+      el('trackerWindowStart').disabled = trackerStorageBlocked;
+      el('trackerWindowStart').value = trackerWindowStart || '';
+      const deadline = challengeDeadline();
+      el('trackerWindowNote').textContent = deadline ? msg(`→ 截止 ${deadline}`, `→ through ${deadline}`) : '';
+      el('trackerWindowClear').hidden = !deadline || trackerStorageBlocked;
       try { el('trackerUndo').disabled = trackerStorageBlocked || localStorage.getItem(TRACKER_BACKUP_KEY) === null; } catch (_) { el('trackerUndo').disabled = true; }
       document.querySelectorAll('[data-tracker-goal]').forEach(b => { b.disabled = trackerStorageBlocked; b.setAttribute('aria-pressed', String(Number(b.dataset.trackerGoal) === trackerGoal)); });
       const notice = el('trackerNotice');
@@ -1780,17 +1984,24 @@
       });
       el('trackerRows').innerHTML = rows.map(({ plan, calc }) => {
         const id = escapeHTML(plan.id), status = planStatus(plan);
-        return `<article class="group tracker-plan-card"><div class="group-header"><div><h3 class="group-title">${escapeHTML(planRoute(plan))}</h3><span class="tracker-sub">${plan.tickets.length} ${msg('张票', plan.tickets.length === 1 ? 'ticket' : 'tickets')} · ${calc.segments} ${msg('实际段', calc.segments === 1 ? 'actual segment' : 'actual segments')} · ${calc.eligible} ${msg('已核对合资格段', calc.eligible === 1 ? 'verified eligible segment' : 'verified eligible segments')}</span></div>
-          <div class="pill-row"><span class="tracker-status ${status === 'mixed' ? 'candidate' : status}">${status === 'mixed' ? msg('混合状态', 'Mixed status') : statusText(status)}</span><button class="pill" data-track-edit="${id}" type="button">${msg('编辑', 'Edit')}</button><button class="pill link-ish" data-track-delete="${id}" type="button"${trackerStorageBlocked ? ' disabled' : ''}>${msg('删除', 'Delete')}</button></div></div>
+        return `<article class="group tracker-plan-card"><div class="group-header"><div><h3 class="group-title">${escapeHTML(planRoute(plan))}</h3><span class="tracker-sub">${plan.tickets.length} ${msg('张票', plan.tickets.length === 1 ? 'ticket' : 'tickets')} · ${calc.segments} ${msg('实际段', calc.segments === 1 ? 'actual segment' : 'actual segments')} · ${calc.eligible} ${msg('已核对合资格段', calc.eligible === 1 ? 'verified eligible segment' : 'verified eligible segments')}${calc.outOfWindow ? ` · ${calc.outOfWindow} ${msg('段超窗口', 'outside window')}` : ''}</span></div>
+          <div class="pill-row"><span class="tracker-status ${status === 'mixed' ? 'candidate' : status}">${status === 'mixed' ? msg('混合状态', 'Mixed status') : statusText(status)}</span><button class="pill" data-track-edit="${id}" type="button">${msg('编辑', 'Edit')}</button><button class="pill link-ish" data-track-dup="${id}" type="button">${msg('复制', 'Duplicate')}</button><button class="pill link-ish" data-track-delete="${id}" type="button"${trackerStorageBlocked ? ' disabled' : ''}>${msg('删除', 'Delete')}</button></div></div>
           <div class="tracker-plan-metrics"><span>${msg('票价合计', 'Airfare total')} ${formatMoney(calc.airfare)}${calc.missingPrices ? ` (${msg('待补', 'pending')}: ${calc.missingPrices})` : ''}</span><span>${msg('方案额外成本', 'Plan extras')} ${formatMoney(calc.extras)}</span><span>${msg('全成本', 'All-in')} ${formatMoney(calc.total)}</span></div>
           <p class="section-note">${msg('票价 / 实际段', 'Airfare / actual segment')} ${formatMoney(calc.farePerSegment)} · ${msg('全成本 / 实际段', 'All-in / actual segment')} ${formatMoney(calc.effectivePerSegment)} · ${msg('全成本 / 已核对合资格段', 'All-in / verified eligible segment')} ${formatMoney(calc.qualifyingPerSegment)}</p>
           ${plan.note ? `<p class="section-note" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px">${escapeHTML(plan.note)}</p>` : ''}
           ${plan.tickets.map((ticket, ti) => {
             const first = ticket.segments[0], last = ticket.segments.at(-1);
-            const search = first.origin !== last.destination ? `<a class="pill link-ish" href="${escapeHTML(cashUrl(first.origin, last.destination, first.date))}" data-seen-key="${escapeHTML(`cash:${first.origin}>${last.destination}@${first.date}`)}" target="_blank" rel="noopener noreferrer">${msg('搜索整张票', 'Search whole ticket')}</a>` : '';
+            const pastTitle = first.date < todayISO() ? ` title="${escapeHTML(msg('原日期已过，按今天打开搜索', 'Saved date has passed; opens from today'))}"` : '';
+            const search = first.origin !== last.destination ? `<a class="pill link-ish" href="${escapeHTML(cashUrl(first.origin, last.destination, first.date))}"${pastTitle} target="_blank" rel="noopener noreferrer">${msg('搜索整张票', 'Search whole ticket')}</a>` : '';
             return `<div class="saved-ticket"><div class="group-header"><span>${msg('机票', 'Ticket')} ${ti + 1} · ${escapeHTML(ticketRoute(ticket))} · <b>${ticket.price === null ? msg('票价待补', 'Fare pending') : formatMoney(ticket.price)}</b></span>${search}</div>
             ${ticket.legacyUnresolved ? `<span class="tracker-unverified">${msg('旧记录：请补齐中转机场与逐段日期；未拆分票价。', 'Legacy record: review connection airports and individual dates; fare has not been split.')}</span>` : ''}
-            ${ticket.segments.map((s, si) => `<div class="saved-flight"><span>${si + 1}. ${escapeHTML(s.origin || '?')} → ${escapeHTML(s.destination || '?')}</span><span>${escapeHTML(s.date)}</span><span class="tracker-status ${s.status}">${statusText(s.status)}</span><span class="${s.eligible ? 'tracker-verified' : 'tracker-unverified'}">${s.eligible ? msg('资格已核对', 'Eligibility verified') : msg('资格未核对，不计进度', 'Unverified; excluded from progress')}</span></div>`).join('')}</div>`;
+            ${ticket.segments.map((s, si) => {
+              const out = isOutOfWindow(s.date);
+              return `<div class="saved-flight"><span>${si + 1}. ${escapeHTML(s.origin || '?')} → ${escapeHTML(s.destination || '?')}</span><span>${escapeHTML(s.date)}</span>
+                <select class="inline-status ${s.status}" data-quick-status="${id},${ti},${si}" aria-label="${msg('航段状态', 'Flight status')}"${trackerStorageBlocked ? ' disabled' : ''}>${Object.keys(TRACKER_STATUS).map(k => `<option value="${k}"${s.status === k ? ' selected' : ''}>${statusText(k)}</option>`).join('')}</select>
+                <button type="button" class="inline-elig ${s.eligible ? 'verified' : 'unverified'}" data-quick-elig="${id},${ti},${si}"${trackerStorageBlocked ? ' disabled' : ''}>${s.eligible ? msg('✓ 资格已核对', '✓ Eligibility verified') : msg('资格未核对（点击标记）', 'Unverified (click to verify)')}</button>
+                ${out ? `<span class="tracker-out-window">${msg('超出 180 天窗口', 'Outside 180d window')}</span>` : ''}</div>`;
+            }).join('')}</div>`;
           }).join('')}</article>`;
       }).join('');
       el('trackerListCount').textContent = msg(`显示 ${rows.length} / ${trackerPlans.length} 套方案`, `Showing ${rows.length} / ${trackerPlans.length} plans`);
@@ -1851,13 +2062,35 @@
       if (cell || row.length) { row.push(cell); rows.push(row); }
       return rows;
     }
-    function parseLegacyCSV(text) {
+    function parseTrackerCSV(text) {
       const rows = parseCSV(text), h = rows.shift();
-      if (!h || h.length !== 20 || !['路线', 'Route'].includes(h[0]) || !['第一张票价USD', 'Ticket 1 fare USD'].includes(h[5])) throw new Error('Not a legacy CSV');
+      if (!h) throw new Error('Empty CSV');
       const statuses = { '候选':'candidate','已购':'booked','已飞':'flown',Candidate:'candidate',Booked:'booked',Flown:'flown' };
+      const amount = v => { if (v === '') return null; if (!Number.isFinite(Number(v)) || Number(v) < 0) throw new Error('Invalid CSV amount'); return Number(v); };
+      if (h.length === 13 && ['Plan ID', '方案ID'].includes(h[0])) {
+        const planMap = new Map();
+        rows.forEach(row => {
+          if (row.length !== 13 || !row[0] || !row[1] || !Object.hasOwn(statuses, row[9]) || !['是','否','Yes','No'].includes(row[10])) throw new Error('Invalid v2 CSV row');
+          let plan = planMap.get(row[0]);
+          if (!plan) {
+            plan = { id: row[0], ticketsMap: new Map(), extras: amount(row[8]) ?? 0, note: row[11].replace(/^'(?=[=+\-@])/, ''), updatedAt: row[12] || new Date().toISOString() };
+            planMap.set(row[0], plan);
+          }
+          let ticket = plan.ticketsMap.get(row[1]);
+          if (!ticket) {
+            ticket = { id: row[1], price: amount(row[7]), segments: [], legacyUnresolved: false };
+            plan.ticketsMap.set(row[1], ticket);
+          }
+          const origin = row[4].trim().toUpperCase(), destination = row[5].trim().toUpperCase();
+          if (!origin || !destination) ticket.legacyUnresolved = true;
+          ticket.segments.push({ id: trackerId(), origin, destination, date: row[6].trim(), status: statuses[row[9]], eligible: ['是','Yes'].includes(row[10]) });
+        });
+        const plans = [...planMap.values()].map(p => ({ id: p.id, tickets: [...p.ticketsMap.values()], extras: p.extras, note: p.note, createdAt: p.updatedAt, updatedAt: p.updatedAt }));
+        return parseTrackerPayload({ version: 2, goal: trackerGoal, challengeStart: trackerWindowStart, plans });
+      }
+      if (h.length !== 20 || !['路线', 'Route'].includes(h[0]) || !['第一张票价USD', 'Ticket 1 fare USD'].includes(h[5])) throw new Error('Unsupported CSV');
       const plans = rows.map(row => {
         if (row.length !== 20 || !Object.hasOwn(statuses, row[16]) || !['是','否','Yes','No'].includes(row[17])) throw new Error('Invalid legacy CSV row');
-        const amount = v => { if (v === '') return null; if (!Number.isFinite(Number(v)) || Number(v) < 0) throw new Error('Invalid CSV amount'); return Number(v); };
         return { id: trackerId(), origin: row[1], stop: row[2], destination: row[3], date1: row[4], price1: amount(row[5]), segments1: Number(row[6]), date2: row[7], price2: amount(row[8]), segments2: Number(row[9]), extras: amount(row[10]) ?? 0, status: statuses[row[16]], eligible: ['是','Yes'].includes(row[17]), note: row[18].replace(/^'(?=[=+\-@])/, ''), updatedAt: row[19] };
       });
       return parseTrackerPayload({ version: 1, plans });
@@ -1870,7 +2103,7 @@
       try {
         if (file.size > 5 * 1024 * 1024) throw new Error('Too large');
         const text = (await file.text()).replace(/^\uFEFF/, '');
-        const data = file.name.toLowerCase().endsWith('.csv') ? parseLegacyCSV(text) : parseTrackerPayload(JSON.parse(text));
+        const data = file.name.toLowerCase().endsWith('.csv') ? parseTrackerCSV(text) : parseTrackerPayload(JSON.parse(text));
         const knownIds = new Map(trackerPlans.map(p => [p.id, planFingerprint(p)]));
         const fingerprints = new Set(trackerPlans.map(planFingerprint));
         let duplicates = 0, conflicts = 0; const incoming = [];
@@ -1881,15 +2114,16 @@
           incoming.push(p); fingerprints.add(fingerprint); knownIds.set(p.id, fingerprint);
         });
         const useGoal = trackerPlans.length ? trackerGoal : data.goal;
+        const useWindow = trackerWindowStart || data.challengeStart || null;
         if (trackerPlans.length + incoming.length > 2000) throw new Error('Too many plans');
         const message = msg(
           `导入 ${incoming.length} 套方案；跳过 ${duplicates} 套重复、${conflicts} 套同 ID 冲突（保留本机版本）。不会覆盖现有记录。目标为 ${useGoal} 段。继续吗？`,
           `Import ${incoming.length} plans; skip ${duplicates} duplicates and ${conflicts} conflicting IDs (keep local versions). Existing records will not be overwritten. Goal: ${useGoal} segments. Continue?`);
         if (!window.confirm(message)) return;
-        if (!persistTracker([...trackerPlans, ...incoming], useGoal)) return;
+        if (!persistTracker([...trackerPlans, ...incoming], useGoal, useWindow)) return;
         renderTracker(); refreshSeen();
         showToast(msg(`已导入 ${incoming.length} 套，跳过 ${duplicates + conflicts} 套。`, `Imported ${incoming.length}; skipped ${duplicates + conflicts}.`));
-      } catch (_) { showToast(msg('导入失败，未更改记录。请使用有效的 JSON 备份或旧版两张票 CSV（不超过 5 MB）。', 'Import failed; records are unchanged. Use a valid JSON backup or legacy two-ticket CSV (up to 5 MB).')); }
+      } catch (_) { showToast(msg('导入失败，未更改记录。请使用有效的 JSON 备份或导出的 CSV（不超过 5 MB）。', 'Import failed; records are unchanged. Use a valid JSON backup or exported CSV (up to 5 MB).')); }
     }
     function undoTrackerChange() {
       if (trackerStorageBlocked || !canDiscardTrackerDraft()) return;
@@ -1898,7 +2132,7 @@
         if (!raw) return;
         const data = parseTrackerPayload(JSON.parse(raw));
         if (!window.confirm(msg(`恢复上次修改前的 ${data.plans.length} 套记录及 ${data.goal} 段目标？当前版本会保留为下一次可恢复版本。`, `Restore ${data.plans.length} plans and goal ${data.goal} from the previous revision? The current version will become the next restorable revision.`))) return;
-        if (!persistTracker(data.plans, data.goal)) return;
+        if (!persistTracker(data.plans, data.goal, data.challengeStart)) return;
         resetTrackerForm(); renderTracker(); refreshSeen();
         showToast(msg('已恢复上一版本。', 'Previous revision restored.'));
       } catch (_) { showToast(msg('无法恢复备份，现有记录未更改。', 'Could not restore the backup; current records are unchanged.')); }
@@ -1923,7 +2157,7 @@
       MATRIX_ROWS.forEach(([region, origins]) => {
         const rr = document.createElement('tr');
         rr.className = 'region';
-        rr.innerHTML = `<th colspan="${MATRIX_DESTS.length + 2}" scope="colgroup">${dataText(region)}</th>`;
+        rr.innerHTML = `<th colspan="${MATRIX_DESTS.length + 2}" scope="colgroup"><span class="mx-region-label">${dataText(region)}</span></th>`;
         tbody.appendChild(rr);
         origins.forEach(origin => {
           const tr = document.createElement('tr');
@@ -1974,24 +2208,31 @@
 
     function updateAwardCustom() {
       const o = codeOf('awOrigin'), d = codeOf('awDest');
-      el('awOrigin').value = o;
-      el('awDest').value = d;
-      setGoState('awGo', 'awHint', o, d, () => awardUrl(o, d, dateOf('awMonth')), 'HKG');
+      setGoState('awGo', 'awHint', o, d, () => awardUrl(o, d, dateOf('awMonth')), 'HKG', dateOf('awMonth'));
       renderAwardStrip();
     }
 
     function renderAwardStrip() {
       const root = el('awStrip');
       root.innerHTML = '';
+      const flexible = el('awSearchMode').value === 'flexible';
+      root.classList.toggle('months', flexible);
+      el('awStripNote').textContent = flexible
+        ? msg('同一条航线，相邻三个月的里程日历一起打开。放位常常按月成片出现，前后各看一个月很值。', 'Open three adjacent monthly award calendars for the same route. Award space often appears in clusters, so checking the month before and after is worthwhile.')
+        : msg('同一条航线，前后 7 天的实时里程票结果页。日历怀疑有幽灵票时，用当天结果核对最准。', 'Open live award results for seven nearby dates. Useful for verifying real availability when calendar space looks like phantom inventory.');
+
       const o = codeOf('awOrigin'), d = codeOf('awDest');
       if (o.length !== 3 || d.length !== 3 || o === d) return;
       const base = dateOf('awMonth'), today = todayISO();
-      [-1, 0, 1].forEach(offset => {
-        const date = addMonths(base, offset);
-        if (offset < 0 && date.slice(0, 7) < today.slice(0, 7)) return;
+      (flexible ? [-1, 0, 1] : [-3, -2, -1, 0, 1, 2, 3]).forEach(offset => {
+        const date = flexible ? addMonths(base, offset) : addDays(base, offset);
+        if (offset < 0 && (flexible ? date.slice(0, 7) < today.slice(0, 7) : date < today)) return;
+        const dt = new Date(`${date}T12:00:00`);
+        const inner = flexible
+          ? `<span class="w">${offset === 0 ? msg('本月', 'This month') : (offset < 0 ? msg('上个月', 'Previous month') : msg('下个月', 'Next month'))}</span><span class="d">${monthLabel(date)}${MARK}</span>`
+          : `<span class="w">${dt.toLocaleDateString(language === 'en' ? 'en-US' : 'zh-CN', { weekday: 'short' })}</span><span class="d">${shortDate(date)}${MARK}</span>`;
         root.appendChild(makeLink(o, d, date, 'date-link' + (offset === 0 ? ' center' : ''),
-          `<span class="w">${offset === 0 ? msg('本月', 'This month') : (offset < 0 ? msg('上个月', 'Previous month') : msg('下个月', 'Next month'))}</span><span class="d">${monthLabel(date)}${MARK}</span>`,
-          `${o} → ${d} · ${monthLabel(date)}`));
+          inner, `${o} → ${d} · ${flexible ? monthLabel(date) : date}`));
       });
     }
 
@@ -1999,14 +2240,16 @@
       const box = el('awPresets');
       box.querySelectorAll('.pill').forEach(b => b.remove());
       const current = monthLabel(dateOf('awMonth'));
-      AWARD_MONTHS.forEach(p => {
-        if (p.value.slice(0, 7) < todayISO().slice(0, 7)) return;  // 整月已过就不再列出
+      const presets = buildAwardMonthPresets(todayISO());
+      box.hidden = !presets.length;
+      presets.forEach(p => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'pill';
         b.dataset.month = p.value;
-        b.setAttribute('aria-pressed', String(p.value.slice(0, 7) === current));
-        b.textContent = dataText(p.label);
+        if (p.dir) b.dataset.monthDir = p.dir;
+        b.setAttribute('aria-pressed', String(p.value.slice(0, 7) === current && (!p.dir || p.dir === direction)));
+        b.textContent = msg(p.zh, p.en);
         box.appendChild(b);
       });
     }
@@ -2015,6 +2258,8 @@
       const root = el(rootId);
       root.innerHTML = '';
       const date = dateOf('awMonth');
+      const flexible = el('awSearchMode').value === 'flexible';
+      const metaLabel = flexible ? monthLabel(date) : shortDate(date);
 
       AWARD_BOARDS[key].forEach(section => {
         const head = document.createElement('div');
@@ -2044,8 +2289,8 @@
             region.cities.forEach(city => {
               const [o, d] = awardLeg(dest.code, city);
               row.appendChild(makeLink(o, d, date, 'route-link',
-                `<span class="code">${o} → ${d}${MARK}</span><span class="meta">${monthLabel(date)}</span>`,
-                `${o} → ${d} · ${monthLabel(date)}`));
+                `<span class="code">${o} → ${d}${MARK}</span><span class="meta">${metaLabel}</span>`,
+                `${o} → ${d} · ${flexible ? monthLabel(date) : date}`));
             });
             box.appendChild(row);
           });
@@ -2075,30 +2320,59 @@
       });
     }
 
-    /* ═══ 编排 ═══ */
+    /* ═══ 编排（按当前可见 Tab 懒刷新） ═══ */
+
+    const CASH_PANELS = ['panel-custom', 'panel-two', 'panel-tracker', 'panel-matrix', 'panel-west', 'panel-hawaii'];
+    const AWARD_PANELS = ['panel-awcustom', 'panel-asia', 'panel-europe'];
+    const PANEL_RENDERERS = {
+      'panel-custom': () => updateCustom(),
+      'panel-two': () => renderStopBoards(),
+      'panel-tracker': () => renderTracker(),
+      'panel-matrix': () => renderMatrix(),
+      'panel-west': () => renderTileBoards(WEST_RUNS, 'westBoards'),
+      'panel-hawaii': () => renderTileBoards(HAWAII_RUNS, 'hawaiiBoards'),
+      'panel-awcustom': () => updateAwardCustom(),
+      'panel-asia': () => renderAwardBoards('asia', 'asiaBoards'),
+      'panel-europe': () => renderAwardBoards('europe', 'europeBoards')
+    };
+    const dirtyPanels = new Set([...CASH_PANELS, ...AWARD_PANELS]);
+
+    function markAllPanelsDirty() {
+      CASH_PANELS.forEach(id => dirtyPanels.add(id));
+      AWARD_PANELS.forEach(id => dirtyPanels.add(id));
+    }
+    function flushActivePanel() {
+      const panel = activePanel();
+      if (panel && dirtyPanels.has(panel.id)) {
+        dirtyPanels.delete(panel.id);
+        PANEL_RENDERERS[panel.id]?.();
+      }
+    }
 
     function renderAll(source) {
       if (mode === 'cash') {
         normalizeDates(source);
+        syncCleanTrackerDraft();
+        el('trackerTabCount').textContent = String(trackerPlans.length);
+        el('trackerTabCount').hidden = !trackerPlans.length;
         el('cashModeNote').textContent = el('searchMode').value === 'flexible'
           ? msg('每个链接会打开 Alaska 的整月日历，直接按 Main 价格显示。', 'Each link opens Alaska’s monthly calendar with Main fares.')
           : msg('每个链接会直接打开当天的航班结果，适合日期定了之后核对中转。', 'Each link opens that day’s flight results, useful for confirming connections after fixing the date.');
-        updateCustom();
-        renderStopBoards();
-        renderTracker();
-        renderMatrix();
-        renderTileBoards(WEST_RUNS, 'westBoards');
-        renderTileBoards(HAWAII_RUNS, 'hawaiiBoards');
+        CASH_PANELS.forEach(id => dirtyPanels.add(id));
+        flushActivePanel();
       } else {
         const m = safeDate(el('awMonth').value);
-        if (m < todayISO()) el('awMonth').value = monthStart(m);
-        el('awModeNote').textContent = direction === 'out'
-          ? msg('当前方向：离美。所有预设卡片搜的是美国 → 海外。', 'Current direction: leaving the US. Every preset searches US → overseas.')
-          : msg('当前方向：回美。所有预设卡片搜的是海外 → 美国。', 'Current direction: returning to the US. Every preset searches overseas → US.');
+        if (m < todayISO()) el('awMonth').value = el('awSearchMode').value === 'flexible' ? monthStart(m) : todayISO();
+        const dirCopy = direction === 'out'
+          ? msg('当前方向：离美（美国 → 海外）。', 'Current direction: leaving the US (US → overseas).')
+          : msg('当前方向：回美（海外 → 美国）。', 'Current direction: returning to the US (overseas → US).');
+        const modeCopy = el('awSearchMode').value === 'flexible'
+          ? msg('整月日历模式。', 'Monthly calendar mode.')
+          : msg('指定当天结果页模式，适合核对真实放位。', 'Exact-date results mode for verifying live space.');
+        el('awModeNote').textContent = `${dirCopy} ${modeCopy}`;
         renderAwardMonths();
-        updateAwardCustom();
-        renderAwardBoards('asia', 'asiaBoards');
-        renderAwardBoards('europe', 'europeBoards');
+        AWARD_PANELS.forEach(id => dirtyPanels.add(id));
+        flushActivePanel();
       }
       renderRecents();
       refreshSeen();
@@ -2114,7 +2388,7 @@
       document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === next)));
       el('lede').textContent = next === 'cash'
         ? msg('现金票 · 单程 · Main Cabin。固定参数横向打开路线，专门用来找便宜的 qualifying segments。', 'Cash · one-way · Main Cabin. Open comparable routes with fixed parameters to find cheap qualifying segments.')
-        : msg('Atmos 伙伴奖励票 · 单程 · 整月日历。美国 ↔ 中国 / 欧洲，先挑方向和月份再一路点开。', 'Atmos partner awards · one-way · monthly calendar. Choose a direction and month, then scan US ↔ China / Europe routes.');
+        : msg('Atmos 伙伴奖励票 · 单程 · 日历与指定日。美国 ↔ 中国 / 欧洲，先挑方向和月份再一路点开。', 'Atmos partner awards · one-way · calendar & exact dates. Choose a direction and month, then scan US ↔ China / Europe routes.');
       renderAll('mode');
     }
 
@@ -2158,7 +2432,11 @@
           t.tabIndex = on ? 0 : -1;
           el(`panel-${t.dataset.tab}`).hidden = !on;
         });
-        if (ownsDate2) el('group-date2').hidden = tab.dataset.date2 !== 'yes';
+        if (ownsDate2) {
+          el('group-date2').hidden = tab.dataset.date2 !== 'yes';
+          if (tab.dataset.tab === 'tracker') syncCleanTrackerDraft();
+        }
+        flushActivePanel();
         refreshSeen();
         save();
       }
@@ -2188,7 +2466,7 @@
       const table = el('matrix');
       const clear = () => table.querySelectorAll('.col-hl').forEach(n => n.classList.remove('col-hl'));
       table.addEventListener('mouseover', e => {
-        const td = e.target.closest('td');
+        const td = e.target.closest('td:not(.tools)');
         const tr = td && td.closest('tr');
         if (!td || !tr) { clear(); return; }
         const idx = [...tr.children].indexOf(td);
@@ -2206,25 +2484,33 @@
     /* ---------- 事件 ---------- */
 
     ['date1', 'date2', 'pax', 'searchMode'].forEach(id => el(id).addEventListener('change', () => renderAll(id)));
-    ['awMonth', 'awCabin', 'awPax'].forEach(id => el(id).addEventListener('change', () => renderAll(id)));
+    ['awMonth', 'awCabin', 'awPax', 'awSearchMode'].forEach(id => el(id).addEventListener('change', () => renderAll(id)));
+
+    function uppercaseAsciiCodeInPlace(input) {
+      if (!/^[a-zA-Z]{1,3}$/.test(input.value)) return;
+      const upper = input.value.toUpperCase();
+      if (upper !== input.value) {
+        const pos = input.selectionStart;
+        input.value = upper;
+        input.setSelectionRange(pos, pos);
+      }
+    }
 
     function wireCode(id, onChange, goId) {
       const input = el(id);
-      input.addEventListener('change', onChange);
+      const finish = () => { snapAirportInput(input); onChange(); };
+      input.addEventListener('change', finish);
+      input.addEventListener('blur', finish);
+      input.addEventListener('compositionend', () => { uppercaseAsciiCodeInPlace(input); onChange(); });
       input.addEventListener('input', e => {
-        const pos = e.target.selectionStart;
-        const upper = e.target.value.toUpperCase();
-        if (upper !== e.target.value) {
-          e.target.value = upper;
-          e.target.setSelectionRange(pos, pos); // 光标留在原处
-        }
-        // 输入、删除或从 datalist 选中机场时立即刷新，避免链接仍指向旧机场。
+        if (e.isComposing) return;
+        uppercaseAsciiCodeInPlace(input);
         onChange();
       });
       // keyup 发生在 datalist 完成 Enter 选定之后，此时读到的一定是新机场。
       input.addEventListener('keyup', e => {
-        if (e.key !== 'Enter') return;
-        onChange();
+        if (e.key !== 'Enter' || e.isComposing) return;
+        finish();
         if (!goId) return;
         const go = el(goId);
         if (go.hasAttribute('href')) go.click();
@@ -2232,67 +2518,101 @@
       });
     }
 
-    wireCode('origin', () => { updateCustom(); refreshSeen(); save(); }, 'customGo');
-    wireCode('destination', () => { updateCustom(); refreshSeen(); save(); }, 'customGo');
+    wireCode('origin', () => { updateCustom(); syncCleanTrackerDraft(); refreshSeen(); save(); }, 'customGo');
+    wireCode('destination', () => { updateCustom(); syncCleanTrackerDraft(); refreshSeen(); save(); }, 'customGo');
     wireCode('legOrigin', () => { renderStopBoards(); refreshSeen(); save(); });
     wireCode('legDest', () => { renderStopBoards(); refreshSeen(); save(); });
     wireCode('awOrigin', () => { updateAwardCustom(); refreshSeen(); save(); }, 'awGo');
     wireCode('awDest', () => { updateAwardCustom(); refreshSeen(); save(); }, 'awGo');
 
+    function syncFlightAirportField(input, snap = false) {
+      const ti = Number(input.dataset.ticket), si = Number(input.dataset.flight), field = input.dataset.flightField;
+      const ticket = trackerDraftPlan.tickets[ti], segment = ticket.segments[si];
+      const previousValue = segment[field];
+      if (!snap) uppercaseAsciiCodeInPlace(input);
+      const resolved = snap ? snapAirportInput(input) : resolveAirportCode(input.value);
+      segment[field] = /^[A-Z]{3}$/.test(resolved) ? resolved : (snap ? normalizeCode(input.value) : '');
+      if (snap && input.value !== segment[field]) input.value = segment[field];
+      if (previousValue !== segment[field]) { segment.eligible = false; el(`flight-${ti}-${si}-eligible`).checked = false; }
+      // A connection is one airport shared by the two adjacent flight rows.
+      const other = field === 'origin' ? si - 1 : si + 1;
+      const otherField = field === 'origin' ? 'destination' : 'origin';
+      if (ticket.segments[other]) {
+        if (ticket.segments[other][otherField] !== segment[field]) { ticket.segments[other].eligible = false; el(`flight-${ti}-${other}-eligible`).checked = false; }
+        ticket.segments[other][otherField] = segment[field];
+        el(`flight-${ti}-${other}-${otherField}`).value = segment[field];
+      }
+    }
+
     function onTrackerInput(e) {
+      if (e.isComposing) return;
       const input = e.target;
       if (!input.closest('#trackerForm') || !trackerDraftPlan) return;
       if (input.hasAttribute('data-ticket-price')) {
         trackerDraftPlan.tickets[Number(input.dataset.ticketPrice)].price = input.value === '' ? null : Number(input.value);
       } else if (input.hasAttribute('data-flight-field')) {
         const ti = Number(input.dataset.ticket), si = Number(input.dataset.flight), field = input.dataset.flightField;
-        const ticket = trackerDraftPlan.tickets[ti], segment = ticket.segments[si];
-        const previousValue = segment[field];
-        segment[field] = field === 'eligible' ? input.checked : input.value;
-        if (field === 'origin' || field === 'destination') {
-          const position = input.selectionStart;
-          segment[field] = normalizeCode(input.value);
-          if (input.value !== segment[field]) { input.value = segment[field]; input.setSelectionRange(position, position); }
-          if (previousValue !== segment[field]) { segment.eligible = false; el(`flight-${ti}-${si}-eligible`).checked = false; }
-          // A connection is one airport shared by the two adjacent flight rows.
-          const other = field === 'origin' ? si - 1 : si + 1;
-          const otherField = field === 'origin' ? 'destination' : 'origin';
-          if (ticket.segments[other]) {
-            if (ticket.segments[other][otherField] !== segment[field]) { ticket.segments[other].eligible = false; el(`flight-${ti}-${other}-eligible`).checked = false; }
-            ticket.segments[other][otherField] = segment[field];
-            el(`flight-${ti}-${other}-${otherField}`).value = segment[field];
-          }
-        }
+        const segment = trackerDraftPlan.tickets[ti].segments[si];
+        if (field === 'origin' || field === 'destination') syncFlightAirportField(input, e.type === 'change' || e.type === 'focusout');
+        else segment[field] = field === 'eligible' ? input.checked : input.value;
       } else if (input.id === 'trackExtras') trackerDraftPlan.extras = input.value === '' ? 0 : Number(input.value);
       else if (input.id === 'trackNote') trackerDraftPlan.note = input.value;
       else return;
       trackerDirty = true;
       updateTrackerForm();
-      refreshSeen();
     }
     document.addEventListener('input', onTrackerInput);
+    document.addEventListener('compositionend', onTrackerInput);
+    document.addEventListener('focusout', e => {
+      if (e.target.matches?.('#trackerForm input.code') && trackerDraftPlan) {
+        syncFlightAirportField(e.target, true);
+        updateTrackerForm();
+      }
+    });
     document.addEventListener('change', e => {
       onTrackerInput(e);
-      if (e.target.id === 'trackerFilter' || e.target.id === 'trackerSort') { renderTracker(); refreshSeen(); save(); }
+      if (e.target.id === 'trackerFilter' || e.target.id === 'trackerSort') { renderTracker(); save(); }
       if (e.target.id === 'trackerGoal') {
         const value = Number(e.target.value);
         if (!Number.isInteger(value) || value < 1 || value > 1000) { showToast(msg('目标须为 1–1000 的整数。', 'Goal must be an integer from 1 to 1000.')); e.target.value = trackerGoal; return; }
         if (persistTracker(trackerPlans, value)) renderTracker();
         else e.target.value = trackerGoal;
       }
+      if (e.target.id === 'trackerWindowStart') {
+        const val = e.target.value.trim();
+        if (val && !validTrackerDate(val)) { showToast(msg('请选择有效挑战开始日期。', 'Choose a valid challenge start date.')); e.target.value = trackerWindowStart || ''; return; }
+        if (persistTracker(trackerPlans, trackerGoal, val || null)) renderTracker();
+        else e.target.value = trackerWindowStart || '';
+      }
+      if (e.target.dataset?.quickStatus) {
+        const [planId, ti, si] = e.target.dataset.quickStatus.split(',');
+        const target = trackerPlans.find(p => p.id === planId);
+        if (!target || trackerStorageBlocked) return;
+        const updated = clonePlan(target);
+        updated.tickets[Number(ti)].segments[Number(si)].status = e.target.value;
+        updated.updatedAt = new Date().toISOString();
+        if (persistTracker(trackerPlans.map(p => p.id === planId ? updated : p))) {
+          if (trackerEditingId === planId && !trackerDirty) populateTrackerForm(updated);
+          renderTracker();
+        }
+      }
       if (e.target.id === 'trackerImportFile') { importTrackerFile(e.target.files[0]); e.target.value = ''; }
     });
     document.addEventListener('submit', e => {
       if (e.target.id !== 'trackerForm') return;
       e.preventDefault();
-      if (document.activeElement?.matches('#trackerForm input.code')) { updateTrackerForm(); return; }
+      if (document.activeElement?.matches('#trackerForm input.code')) { syncFlightAirportField(document.activeElement, true); updateTrackerForm(); return; }
       saveTrackerFromForm();
     });
     document.addEventListener('keydown', e => {
       if (e.key === 'Enter' && e.target.matches('#trackerForm input.code')) e.preventDefault();
     });
     document.addEventListener('keyup', e => {
-      if (e.key === 'Enter' && e.target.matches('#trackerForm input.code')) onTrackerInput(e);
+      if (e.key === 'Enter' && !e.isComposing && e.target.matches('#trackerForm input.code')) {
+        syncFlightAirportField(e.target, true);
+        trackerDirty = true;
+        updateTrackerForm();
+      }
     });
     window.addEventListener('beforeunload', e => { if (trackerDirty) { e.preventDefault(); e.returnValue = ''; } });
     document.addEventListener('click', e => {
@@ -2303,12 +2623,40 @@
       if (button.id === 'trackerExport') { exportTrackerCSV(); return; }
       if (button.id === 'trackerImport') { el('trackerImportFile').click(); return; }
       if (button.id === 'trackerUndo') { undoTrackerChange(); return; }
+      if (button.id === 'trackerWindowClear') { if (persistTracker(trackerPlans, trackerGoal, null)) renderTracker(); return; }
       if (ds.trackerGoal) { if (persistTracker(trackerPlans, Number(ds.trackerGoal))) renderTracker(); return; }
+      if (ds.quickElig) {
+        const [planId, ti, si] = ds.quickElig.split(',');
+        const target = trackerPlans.find(p => p.id === planId);
+        if (!target || trackerStorageBlocked) return;
+        const updated = clonePlan(target);
+        const seg = updated.tickets[Number(ti)].segments[Number(si)];
+        seg.eligible = !seg.eligible;
+        updated.updatedAt = new Date().toISOString();
+        if (persistTracker(trackerPlans.map(p => p.id === planId ? updated : p))) {
+          if (trackerEditingId === planId && !trackerDirty) populateTrackerForm(updated);
+          renderTracker();
+        }
+        return;
+      }
       if (button.id === 'trackerCancel') { if (canDiscardTrackerDraft()) resetTrackerForm(); return; }
       if (ds.trackEdit) {
         if (!canDiscardTrackerDraft()) return;
         const plan = trackerPlans.find(p => p.id === ds.trackEdit);
         if (plan) { populateTrackerForm(plan); el('trackerForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        return;
+      }
+      if (ds.trackDup) {
+        if (!canDiscardTrackerDraft()) return;
+        const plan = trackerPlans.find(p => p.id === ds.trackDup);
+        if (plan) {
+          trackerEditingId = null;
+          trackerDraftPlan = duplicatePlan(plan);
+          trackerDirty = true;
+          renderTicketEditors();
+          el('trackerForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showToast(msg('已复制为新草稿，修改后点击保存即可。', 'Duplicated as a new draft; edit and save when ready.'));
+        }
         return;
       }
       if (ds.trackDelete) {
@@ -2318,7 +2666,7 @@
         if (!window.confirm(msg(`删除方案 ${planRoute(plan)}？可用「恢复上次修改前」撤销最近一次修改。`, `Delete ${planRoute(plan)}? “Restore previous revision” can undo the latest change.`))) return;
         if (!persistTracker(trackerPlans.filter(p => p.id !== plan.id))) return;
         if (trackerEditingId === plan.id) resetTrackerForm();
-        renderTracker(); refreshSeen(); showToast(msg('方案已删除，可恢复上次修改前。', 'Plan deleted; the previous revision can be restored.')); return;
+        renderTracker(); showToast(msg('方案已删除，可恢复上次修改前。', 'Plan deleted; the previous revision can be restored.')); return;
       }
       if (button.id === 'trackerAddTicket') {
         if (trackerDraftPlan.tickets.length >= 20) { showToast(msg('每个方案最多 20 张票。', 'Up to 20 tickets per plan.')); return; }
@@ -2349,18 +2697,42 @@
         const ti = Number(ds.flightAdd), si = trackerDraftPlan.tickets[ti].segments.length - 2;
         el(`flight-${ti}-${si}-destination`).focus();
       }
-      refreshSeen();
     });
 
-    document.addEventListener('click', e => {
-      const go = e.target.closest('#customGo[href], #awGo[href]');
+    function recordLinkOpen(target) {
+      const go = target.closest('#customGo[href], #awGo[href]');
       if (go) {
         if (go.id === 'awGo') pushRecent(codeOf('awOrigin'), codeOf('awDest'));
         else pushRecent(codeOf('origin'), codeOf('destination'));
       }
+      const link = target.closest('a[data-seen-key][href]');
+      if (link) { seen.add(link.dataset.seenKey); saveSeen(); refreshSeen(); return true; }
+      return false;
+    }
 
-      const link = e.target.closest('a[data-seen-key][href]');
-      if (link) { seen.add(link.dataset.seenKey); saveSeen(); refreshSeen(); return; }
+    document.addEventListener('auxclick', e => {
+      if (e.button === 1) recordLinkOpen(e.target);
+    });
+
+    document.addEventListener('click', e => {
+      if (recordLinkOpen(e.target)) return;
+
+      if (e.target.closest('#shareView')) {
+        copyText(buildShareUrl(), msg('已复制当前搜索视图链接（不含本机价格记录）', 'Copied shareable view URL (excludes local price records)'));
+        return;
+      }
+
+      if (e.target.closest('#customTrack')) {
+        const o = codeOf('origin'), d = codeOf('destination');
+        if (o.length !== 3 || d.length !== 3 || o === d) { showToast(msg('先把两个机场代码填完整', 'Enter both 3-letter airport codes first')); return; }
+        if (!canDiscardTrackerDraft()) return;
+        prefillSingleTracker(o, d, dateOf('date1'));
+        activateCashTab(el('tab-tracker'));
+        el('trackerForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        el('ticket-price-0')?.focus();
+        showToast(msg(`已带入 ${o} → ${d}，如果是联程请点「添加中转 / 航段」。`, `Loaded ${o} → ${d}. Use “Add connection / flight” if connecting.`));
+        return;
+      }
 
       const lang = e.target.closest('[data-lang-set]');
       if (lang) { applyLanguage(lang.dataset.langSet); return; }
@@ -2379,18 +2751,34 @@
         return;
       }
 
+      const step = e.target.closest('[data-month-step]');
+      if (step) {
+        const next = addMonths(dateOf('awMonth'), Number(step.dataset.monthStep));
+        el('awMonth').value = next < todayISO() ? monthStart(todayISO()) : next;
+        renderAll('awMonth');
+        return;
+      }
+
       const month = e.target.closest('[data-month]');
-      if (month) { el('awMonth').value = month.dataset.month; renderAll('awMonth'); return; }
+      if (month) {
+        el('awMonth').value = month.dataset.month;
+        if (month.dataset.monthDir && month.dataset.monthDir !== direction) {
+          direction = month.dataset.monthDir;
+          document.querySelectorAll('[data-dir]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dir === direction)));
+        }
+        renderAll('awMonth');
+        return;
+      }
 
       const swap = e.target.closest('[data-swap]');
       if (swap) {
         const [a, b] = swap.dataset.swap.split(',');
-        const tmp = el(a).value;
-        el(a).value = el(b).value;
+        const tmp = snapAirportInput(el(a));
+        el(a).value = snapAirportInput(el(b));
         el(b).value = tmp;
         if (a === 'legOrigin') renderStopBoards();
         else if (a === 'awOrigin') updateAwardCustom();
-        else updateCustom();
+        else { updateCustom(); syncCleanTrackerDraft(); }
         refreshSeen();
         save();
         return;
@@ -2400,7 +2788,7 @@
       if (recent) {
         const [o, d] = recent.dataset.recent.split('>');
         if (mode === 'award') { el('awOrigin').value = o; el('awDest').value = d; updateAwardCustom(); }
-        else { el('origin').value = o; el('destination').value = d; updateCustom(); }
+        else { el('origin').value = o; el('destination').value = d; updateCustom(); syncCleanTrackerDraft(); }
         refreshSeen();
         save();
         return;
@@ -2431,7 +2819,7 @@
         prefillTracker(codeOf('legOrigin'), trackStop.dataset.trackStop, codeOf('legDest'));
         activateCashTab(el('tab-tracker'));
         el('trackerForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        el('ticket-price-0').focus();
+        el('ticket-price-0')?.focus();
         showToast(msg('已带入两张票的候选方案，请补齐实际中转机场。', 'Loaded a two-ticket candidate plan. Fill in the actual connection airports.'));
         return;
       }
@@ -2461,37 +2849,46 @@
     (function init() {
       captureStaticCopies();
       const saved = prefs();
-      applyLanguage(saved.language === 'en' ? 'en' : 'zh', false);
+      const q = new URLSearchParams(location.search);
+      const qLang = q.get('lang');
+      applyLanguage((qLang === 'en' || qLang === 'zh' ? qLang : saved.language) === 'en' ? 'en' : 'zh', false);
       applyTheme(saved.theme || 'auto');
       if (saved.recents && typeof saved.recents === 'object') {
-        recents = { cash: saved.recents.cash || [], award: saved.recents.award || [] };
+        recents = {
+          cash: Array.isArray(saved.recents.cash) ? saved.recents.cash : [],
+          award: Array.isArray(saved.recents.award) ? saved.recents.award : []
+        };
       }
 
+      const qMode = q.get('mode') === 'award' ? 'award' : (q.get('mode') === 'cash' ? 'cash' : null);
       const firstDate = addDays(todayISO(), 6);
-      el('date1').value = saved.date1 || firstDate;
-      el('date2').value = saved.date2 || addDays(firstDate, 2);
-      el('pax').value = saved.pax || '1';
-      el('searchMode').value = saved.searchMode || 'flexible';
-      el('origin').value = saved.origin || 'SAN';
-      el('destination').value = saved.destination || 'SEA';
-      el('legOrigin').value = saved.legOrigin || 'SAN';
-      el('legDest').value = saved.legDest || 'NYC';
+      el('date1').value = (qMode === 'cash' && ISO.test(q.get('d1') || '') ? q.get('d1') : saved.date1) || firstDate;
+      el('date2').value = (qMode === 'cash' && ISO.test(q.get('d2') || '') ? q.get('d2') : saved.date2) || addDays(firstDate, 2);
+      el('pax').value = ['1','2','3','4'].includes(qMode === 'cash' ? q.get('pax') : '') ? q.get('pax') : (saved.pax || '1');
+      el('searchMode').value = (qMode === 'cash' && ['flexible','exact'].includes(q.get('sm')) ? q.get('sm') : saved.searchMode) || 'flexible';
+      el('origin').value = (qMode === 'cash' && resolveAirportCode(q.get('o')) ? resolveAirportCode(q.get('o')) : saved.origin) || 'SAN';
+      el('destination').value = (qMode === 'cash' && resolveAirportCode(q.get('d')) ? resolveAirportCode(q.get('d')) : saved.destination) || 'SEA';
+      el('legOrigin').value = (qMode === 'cash' && resolveAirportCode(q.get('lo')) ? resolveAirportCode(q.get('lo')) : saved.legOrigin) || 'SAN';
+      el('legDest').value = (qMode === 'cash' && resolveAirportCode(q.get('ld')) ? resolveAirportCode(q.get('ld')) : saved.legDest) || 'NYC';
       normalizeDates('init');
 
       trackerPlans = loadTrackerPlans();
+      trackerDraftPlan = newTrackerPlan();
       renderTrackerShell();
       el('trackerFilter').value = ['all', 'candidate', 'booked', 'flown'].includes(saved.trackerFilter) ? saved.trackerFilter : 'all';
       el('trackerSort').value = ['effective', 'fare', 'total', 'newest', 'status'].includes(saved.trackerSort) ? saved.trackerSort : 'effective';
-      resetTrackerForm();
 
-      el('awMonth').value = saved.awMonth || monthStart(addMonths(todayISO(), 1));
+      el('awMonth').value = (qMode === 'award' && ISO.test(q.get('m') || '') ? q.get('m') : saved.awMonth) || monthStart(addMonths(todayISO(), 1));
       el('awMonth').min = todayISO();
-      el('awCabin').value = saved.awCabin || '';
-      el('awPax').value = saved.awPax || '1';
-      el('awOrigin').value = saved.awOrigin || 'SFO';
-      el('awDest').value = saved.awDest || 'HKG';
+      const validCabins = ['', 'Main', 'Partner Premium', 'Partner Business', 'First Class'];
+      el('awCabin').value = (qMode === 'award' && validCabins.includes(q.get('cabin') ?? '__') ? q.get('cabin') : saved.awCabin) || '';
+      el('awPax').value = ['1','2','3','4'].includes(qMode === 'award' ? q.get('pax') : '') ? q.get('pax') : (saved.awPax || '1');
+      el('awSearchMode').value = (qMode === 'award' && ['flexible','exact'].includes(q.get('sm')) ? q.get('sm') : saved.awSearchMode) || 'flexible';
+      el('awOrigin').value = (qMode === 'award' && resolveAirportCode(q.get('o')) ? resolveAirportCode(q.get('o')) : saved.awOrigin) || 'SFO';
+      el('awDest').value = (qMode === 'award' && resolveAirportCode(q.get('d')) ? resolveAirportCode(q.get('d')) : saved.awDest) || 'HKG';
 
-      if (saved.direction === 'in') {
+      const initDir = qMode === 'award' && ['out','in'].includes(q.get('dir')) ? q.get('dir') : saved.direction;
+      if (initDir === 'in') {
         direction = 'in';
         document.querySelectorAll('[data-dir]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dir === 'in')));
       }
@@ -2499,12 +2896,14 @@
       renderPresets();
       renderTips();
 
+      const cashTabId = qMode === 'cash' && q.get('tab') ? q.get('tab') : saved.cashTab;
+      const awardTabId = qMode === 'award' && q.get('tab') ? q.get('tab') : saved.awardTab;
       const cashTabs = [...el('mode-cash').querySelectorAll('.tab')];
-      activateCashTab(cashTabs.find(t => t.dataset.tab === saved.cashTab) || cashTabs[0]);
+      activateCashTab(cashTabs.find(t => t.dataset.tab === cashTabId) || cashTabs[0]);
       const awardTabs = [...el('mode-award').querySelectorAll('.tab')];
-      activateAwardTab(awardTabs.find(t => t.dataset.tab === saved.awardTab) || awardTabs[0]);
+      activateAwardTab(awardTabs.find(t => t.dataset.tab === awardTabId) || awardTabs[0]);
 
-      setMode(saved.mode === 'award' ? 'award' : 'cash');
+      setMode(qMode || (saved.mode === 'award' ? 'award' : 'cash'));
     })();
   </script>
 </body>

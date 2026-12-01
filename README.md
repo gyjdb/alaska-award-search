@@ -16,23 +16,23 @@
 ### 现金 Main 搜索
 
 - Flexible dates 整月日历与 Exact date 指定日期两种链接。
-- 自定义机场、机场名称提示与最近搜索。
+- 自定义机场、中英文城市 / 机场名检索提示、一键送入记录器与最近搜索。
 - 两张单程票的 **2 + 2 = 4 段**规划器。
-- 东部 / 中部 → 西部比价矩阵。
+- 东部 / 中部 → 西部比价矩阵（移动端横滑保留分区标题）。
 - 西部短途与夏威夷岛内预设路线。
-- 所有现金搜索链接固定为单程、现金票、Main Cabin。
-- 已看标记、逐条打开、整组复制以及浅色 / 深色主题。
+- 所有现金搜索链接固定为单程、现金票、Main Cabin，并支持分享当前搜索视图链接。
+- 按月 / 按日自动对齐的已看标记（支持左键与鼠标中键）、逐条打开、整组复制以及浅色 / 深色主题。
 
 ### 价格记录器
 
-- 默认只添加一张直飞票，填一次整张票含税总价即可。
+- 默认只添加一张直飞票，填一次整张票含税总价即可；也可从「自定义搜索」或「两程凑 4 段」直接带入路线。
 - 联程点击「添加中转 / 航段」；一张票可含多个实际航段，无需拆分每段费用。
 - 分开买的票点击「添加另一张票」，归入同一方案；酒店、地面交通等额外费用在方案层只计一次。
-- 每个航段分别记录机场、当地出发日期、候选 / 已购 / 已飞状态与资格核对。
+- 每个航段分别记录机场、当地出发日期、候选 / 已购 / 已飞状态与资格核对；已存方案卡片上可直接行内切换状态、核对资格或复制方案。
 - 中转机场在相邻航段之间自动同步；改变机场后需重新核对对应航段资格。
 - 分别展示票价 / 实际段、全成本 / 实际段和全成本 / 已核对合资格段。未填票价是「待补」，不当作零元。
-- 只有已飞且确认资格的航段计入完成进度；已购待飞只计预计进度。目标可选 4 / 8 / 20 段或自定义。
-- 支持筛选、排序、编辑、删除、JSON 完整备份 / 合并导入、旧版 CSV 导入和上一次修改前恢复。
+- 只有已飞且确认资格的航段计入完成进度；已购待飞只计预计进度。目标可选 4 / 8 / 20 段或自定义，并可选填挑战开始日自动核对 **180 天飞行窗口**。
+- 支持筛选、排序、编辑、复制、删除、JSON 完整备份 / 合并导入、新版与旧版 CSV 导入恢复以及上一次修改前恢复。
 - 新版 CSV 每行一个实际航段：整张票价只在该票首段出现，方案额外成本只在方案首行出现，避免重复求和。
 - 「两程凑 4 段」仍可作为两张票的快捷模板，实际中转机场需自行填写。
 
@@ -42,16 +42,17 @@
 
 如果旧记录为了绕过表单限制填了虚拟第二张票，可在编辑中移除该票；若旧记录实际是一张联程票，请核对后改成单张票的真实航段结构和整张票总价。系统不会自行推断这类修改。
 
-升级前建议从旧页面导出 CSV。更换浏览器或从本地 HTML 转到在线页面时，使用旧版 CSV 导入或新版 JSON 备份迁移；仅复制 HTML 文件不会复制浏览器记录。导入重复记录会跳过，同 ID 冲突保留本机版本并提示，不会悄悄覆盖。新版 CSV 用于分析，不支持完整恢复，请以 JSON 为备份格式。
+升级前建议从旧页面导出 CSV。更换浏览器或从本地 HTML 转到在线页面时，可使用 JSON 备份或导出的 CSV 迁移；仅复制 HTML 文件不会复制浏览器记录。导入重复记录会跳过，同 ID 冲突保留本机版本并提示，不会悄悄覆盖。JSON 还会额外保留目标段数与挑战开始日，建议作为首选完整备份格式。
 
 每次成功修改前自动保留一个上一版本，可用「恢复上次修改前」撤销最近的改动。若数据损坏或浏览器存储失败，会明确提示并停止写入，不会把空列表当作成功恢复。
 
 ### 里程票搜索
 
-- 自定义奖励票月历，以及亚洲 / 中国和欧洲预设路线。
+- 自定义奖励票搜索，以及亚洲 / 中国和欧洲预设路线。
+- 支持整月里程日历（Flexible）与指定当天结果页（Exact，适合核对幽灵票），带上下月快捷翻月与自动滚动的寒暑假 / 远期月份预设。
 - 离美 / 回美方向切换。
 - 舱位与人数控制。
-- 伙伴标签、相邻月份比较、最近路线与订票提示。
+- 伙伴标签、相邻月份 / 前后 7 天比较、最近路线与订票提示。
 
 ### 本地数据与说明
 
@@ -73,23 +74,23 @@ Switch between 中文 and English at any time from the top-right control. Langua
 ### Cash Main search
 
 - Flexible-date monthly calendars and exact-date result links.
-- Custom airport search, airport-name suggestions, and recent routes.
+- Custom airport search, bilingual city / airport-name suggestions, one-click tracking, and recent routes.
 - A two-ticket planner for building **2 + 2 = 4 segments**.
-- An East / Central → West fare-comparison matrix.
+- An East / Central → West fare-comparison matrix with sticky region labels on horizontal scroll.
 - Western short-haul and Hawaii inter-island presets.
-- Every cash-search URL is fixed to one-way, cash, Main Cabin.
-- Opened-route markers, open-next controls, group copying, and light / dark themes.
+- Every cash-search URL is fixed to one-way, cash, Main Cabin, with shareable view URLs.
+- Month- or date-aligned opened markers (left-click and middle-click), open-next controls, group copying, and light / dark themes.
 
 ### Price tracker
 
-- Start with one nonstop ticket and enter its whole-ticket, tax-inclusive price once.
+- Start with one nonstop ticket and enter its whole-ticket, tax-inclusive price once, or send a route straight from Custom search or the two-ticket planner.
 - Use “Add connection / flight” for connecting itineraries. A ticket can contain multiple actual flight segments without splitting its fare.
 - Use “Add another ticket” for separately purchased tickets in the same plan. Plan-level hotel / ground-transport extras are counted once.
-- Record airports, local departure dates, Candidate / Booked / Flown status, and eligibility separately for each flight.
+- Record airports, local departure dates, Candidate / Booked / Flown status, and eligibility separately for each flight, with inline status / eligibility controls and plan duplication on saved cards.
 - Connection airports synchronize between adjacent flights. Changing an airport requires rechecking eligibility for the affected flights.
 - Compare airfare per actual segment, all-in cost per actual segment, and all-in cost per verified eligible segment. Missing fares remain pending, never zero.
-- Only verified Flown segments count as completed. Eligible Booked segments count toward projected progress only. Choose 4 / 8 / 20 segments or a custom goal.
-- Filter, sort, edit, delete, export / merge-import full JSON backups, import legacy CSV files, and restore the previous revision.
+- Only verified Flown segments count as completed. Eligible Booked segments count toward projected progress only. Choose 4 / 8 / 20 segments or a custom goal, and optionally set a challenge start date to validate the **180-day flying window**.
+- Filter, sort, edit, duplicate, delete, export / merge-import full JSON backups, import both new and legacy CSV exports, and restore the previous revision.
 - New CSV exports have one row per flight: the whole-ticket fare appears only on its first flight, and plan extras only on the plan's first row, preventing double counting.
 - The two-ticket planner remains a shortcut template; fill in the actual connection airports before saving.
 
@@ -99,16 +100,17 @@ Open the new version in the same browser and on the same site to migrate old rec
 
 If an old record included a dummy second ticket to work around the form, remove that ticket in the editor. If the old record actually describes one connecting ticket, review and change it to the real flight structure and whole-ticket total. These corrections are never inferred automatically.
 
-Export CSV from the old page before upgrading. When changing browsers or moving from a local HTML file to the hosted page, import legacy CSV or a new JSON backup; copying the HTML file alone does not copy browser records. Duplicate imports are skipped. Conflicting IDs keep the local version with a notice rather than silently overwriting it. New CSV is for analysis, not full recovery; use JSON for backups.
+Export CSV from the old page before upgrading. When changing browsers or moving from a local HTML file to the hosted page, import a JSON backup or an exported CSV; copying the HTML file alone does not copy browser records. Duplicate imports are skipped. Conflicting IDs keep the local version with a notice rather than silently overwriting it. JSON additionally preserves your segment goal and challenge start date, so prefer JSON for full backups.
 
 Each successful edit retains one previous revision for undo. Corrupt data or unavailable browser storage produces an explicit warning; the app does not silently replace unreadable records with an empty list.
 
 ### Award search
 
-- Custom award calendars plus Asia / China and Europe route presets.
+- Custom award search plus Asia / China and Europe route presets.
+- Monthly award calendars (Flexible) and exact-date live results (Exact, useful for checking phantom space), with previous / next month steppers and rolling seasonal / far-out month presets.
 - Leaving-US and returning-US directions.
 - Cabin and traveler controls.
-- Partner labels, adjacent-month comparisons, recent routes, and booking notes.
+- Partner labels, adjacent-month or nearby-day comparisons, recent routes, and booking notes.
 
 ### Local data and disclaimer
 
